@@ -1,0 +1,1831 @@
+=============================================================================
+BỘ 195 BÀI TẬP VÀ VÍ DỤ THỰC HÀNH PYTHON (PHÂN TÍCH TÌNH HUỐNG & THỰC TẾ)
+=============================================================================
+Các ví dụ dưới đây được thiết kế theo dạng bài tập tình huống thực tế, kết hợp
+nhiều cú pháp lập trình để giải quyết một bài toán cụ thể. 
+
+Mỗi bài học (Lesson) gồm 5 bài tập thực tế kèm code mẫu và kết quả đầu ra (Output).
+
+-----------------------------------------------------------------------------
+📚 MODULE 1: INTRODUCTION TO PYTHON & CORE CONCEPTS
+-----------------------------------------------------------------------------
+
+--- LESSON 1: INTRODUCTION TO PYTHON ---
+
+# Ví dụ 1.1: Quản lý thông tin doanh nghiệp cơ bản
+ten_dn = "Jetking Academy"
+doanh_thu = 50000.5
+so_nhan_su = 45
+print(f"DN: {ten_dn} | Doanh thu: ${doanh_thu} | TB/Nhân sự: ${doanh_thu/so_nhan_su:.2f}")
+# KẾT QUẢ: DN: Jetking Academy | Doanh thu: $50000.5 | TB/Nhân sự: $1111.12
+
+# Ví dụ 1.2: Tính chỉ số khối cơ thể (BMI) đơn giản
+can_nang = 65.0  # kg
+chieu_cao = 1.70  # m
+bmi = can_nang / (chieu_cao ** 2)
+print(f"BMI của bạn là: {bmi:.1f}")
+# KẾT QUẢ: BMI của bạn là: 22.5
+
+# Ví dụ 1.3: Mô phỏng chu kỳ tăng trưởng của vi khuẩn sau n giờ
+so_luong_dau = 100
+he_so_nhan = 2
+sau_gio = 4
+so_luong_sau = so_luong_dau * (he_so_nhan ** sau_gio)
+print(f"Số lượng vi khuẩn sau {sau_gio} giờ là: {so_luong_sau}")
+# KẾT QUẢ: Số lượng vi khuẩn sau 4 giờ là: 1600
+
+# Ví dụ 1.4: In hóa đơn mua sắm định dạng đẹp
+san_pham = "Bàn phím cơ"
+gia = 85.0
+so_luong = 2
+thue = 0.1
+tong_tien = (gia * so_luong) * (1 + thue)
+print(f"Sản phẩm: {san_pham.upper()}\nTổng cộng (đã gồm 10% VAT): ${tong_tien:.2f}")
+# KẾT QUẢ:
+# Sản phẩm: BÀN PHÍM CƠ
+# Tổng cộng (đã gồm 10% VAT): $187.00
+
+# Ví dụ 1.5: Sử dụng biến động để theo dõi trạng thái thiết bị
+thiet_bi = "Cảm biến nhiệt"
+nhiet_do = 28.5
+dang_hoat_dong = True
+print(f"Thiết bị: {thiet_bi} | Đang chạy: {dang_hoat_dong} | Trạng thái: OK ở {nhiet_do}°C")
+# KẾT QUẢ: Thiết bị: Cảm biến nhiệt | Đang chạy: True | Trạng thái: OK ở 28.5°C
+
+
+--- LESSON 2: SETTING UP YOUR PYTHON ENVIRONMENT ---
+
+# Ví dụ 2.1: Chương trình kiểm tra môi trường hệ thống của Python
+import sys
+import platform
+print(f"OS: {platform.system()} | Python Version: {sys.version.split()[0]}")
+# KẾT QUẢ: OS: Windows | Python Version: 3.11.2 (Kết quả thay đổi tùy máy)
+
+# Ví dụ 2.2: Tính diện tích hình tròn sử dụng hằng số Pi từ math
+import math
+ban_kinh = 4.5
+dien_tich = math.pi * (ban_kinh ** 2)
+print(f"Hình tròn bán kính {ban_kinh} có diện tích: {dien_tich:.2f}")
+# KẾT QUẢ: Hình tròn bán kính 4.5 có diện tích: 63.62
+
+# Ví dụ 2.3: Kiểm tra sự tồn tại của biến môi trường hệ thống thông qua thư viện os
+import os
+print("Path có được thiết lập:", "PATH" in os.environ)
+# KẾT QUẢ: Path có được thiết lập: True
+
+# Ví dụ 2.4: Đo đạc thời gian tính toán của máy tính
+import time
+t_start = time.perf_counter()
+tich = 1
+for i in range(1, 10000):
+    tich *= 1.0001
+t_end = time.perf_counter()
+print(f"Thời gian tính toán: {(t_end - t_start) * 1000:.3f} ms")
+# KẾT QUẢ: Thời gian tính toán: 0.123 ms (Kết quả thay đổi tùy máy)
+
+# Ví dụ 2.5: Tìm kiếm nhanh các phương thức khả dụng của thư viện os liên quan tới thư mục
+import os
+phuong_thuc_dir = [name for name in dir(os) if "dir" in name]
+print("Các hàm quản lý thư mục:", phuong_thuc_dir[:3])
+# KẾT QUẢ: Các hàm quản lý thư mục: ['chdir', 'curdir', 'listdir']
+
+
+--- LESSON 3: PYTHON FUNDAMENTALS - SYNTAX & CORE ELEMENTS ---
+
+# Ví dụ 3.1: Khối lệnh phân nhánh dựa vào lề mã nguồn
+diem_thi = 85
+if diem_thi >= 80:
+    print("Đạt kết quả xuất sắc!")
+    print("Bạn nhận được học bổng.")
+# KẾT QUẢ:
+# Đạt kết quả xuất sắc!
+# Bạn nhận được học bổng.
+
+# Ví dụ 3.2: Thay đổi động kiểu dữ liệu của biến cấu hình hệ thống
+cau_hinh = "Bật"
+print(f"Kiểu 1: {type(cau_hinh)}")
+cau_hinh = 1
+print(f"Kiểu 2: {type(cau_hinh)}")
+# KẾT QUẢ:
+# Kiểu 1: <class 'str'>
+# Kiểu 2: <class 'int'>
+
+# Ví dụ 3.3: So sánh địa chỉ vùng nhớ của chuỗi khi gán lại
+s1 = "Jetking"
+s2 = s1
+id_truoc = id(s1)
+s1 += " Academy"
+id_sau = id(s1)
+print("Địa chỉ vùng nhớ có thay đổi không:", id_truoc != id_sau)
+# KẾT QUẢ: Địa chỉ vùng nhớ có thay đổi không: True
+
+# Ví dụ 3.4: Chú thích docstring hướng dẫn sử dụng phần mềm
+def tinh_luong(co_ban, he_so):
+    \"\"\"
+    Hàm tính lương nhân viên.
+    Tham số:
+    - co_ban: Lương cơ bản dạng số thực.
+    - he_so: Hệ số lương dạng số thực.
+    \"\"\"
+    return co_ban * he_so
+print(tinh_luong.__doc__.strip().split("\n")[0])
+# KẾT QUẢ: Hàm tính lương nhân viên.
+
+# Ví dụ 3.5: Kiểm tra và in danh sách từ khóa bắt đầu bằng ký tự 'a'
+import keyword
+tu_khoa_a = [kw for kw in keyword.kwlist if kw.startswith("a")]
+print("Từ khóa bắt đầu bằng 'a':", tu_khoa_a)
+# KẾT QUẢ: Từ khóa bắt đầu bằng 'a': ['and', 'as', 'assert', 'async', 'await']
+
+
+--- LESSON 4: BASIC PROGRAM INTERACTION ---
+
+# Ví dụ 4.1: Nhận diện và quy đổi tuổi của người dùng từ chuỗi nhập vào
+tuoi_nhap = "19"  # Giả lập nhập từ input()
+so_tuoi = int(tuoi_nhap)
+nam_sinh = 2026 - so_tuoi
+print(f"Năm sinh của bạn: {nam_sinh}")
+# KẾT QUẢ: Năm sinh của bạn: 2007
+
+# Ví dụ 4.2: Tùy biến dấu phân cách khi in dữ liệu bảng
+ngay, thang, nam = 19, 7, 2026
+print(ngay, thang, nam, sep="/")
+# KẾT QUẢ: 19/7/2026
+
+# Ví dụ 4.3: In tiến trình chạy chương trình trên cùng một dòng
+print("Đang tải dữ liệu...", end=" ")
+print("Hoàn thành!")
+# KẾT QUẢ: Đang tải dữ liệu... Hoàn thành!
+
+# Ví dụ 4.4: In chuỗi định dạng toán học có căn lề
+ho_ten = "Nguyễn Văn A"
+luong = 15000.75
+print(f"Nhân viên: {ho_ten:<20} | Lương: ${luong:,.2f}")
+# KẾT QUẢ: Nhân viên: Nguyễn Văn A         | Lương: $15,000.75
+
+# Ví dụ 4.5: Xử lý ngoại lệ an toàn khi người dùng nhập sai kiểu dữ liệu
+input_gia_lap = "25.5$"  # Nhập lỗi ký tự $
+try:
+    so_tien = float(input_gia_lap)
+except ValueError:
+    # Xử lý cắt bỏ ký tự lỗi
+    so_tien = float(input_gia_lap.replace("$", ""))
+print(f"Số tiền hợp lệ: ${so_tien:.2f}")
+# KẾT QUẢ: Số tiền hợp lệ: $25.50
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 2: PYTHON DATA TYPES & BASIC OPERATIONS
+-----------------------------------------------------------------------------
+
+--- LESSON 1: INTRODUCTION TO DATA TYPES ---
+
+# Ví dụ 1.1: Tính bất biến của kiểu String
+goc = "Hello"
+truoc = id(goc)
+goc = goc + " World"
+sau = id(goc)
+print("String có bất biến không:", truoc != sau)
+# KẾT QUẢ: String có bất biến không: True
+
+# Ví dụ 1.2: Tính thay đổi được của Dictionary
+kho = {"hang_hoa": 100}
+truoc = id(kho)
+kho["hang_hoa"] += 20
+sau = id(kho)
+print("Dict có thay đổi tại chỗ không:", truoc == sau)
+# KẾT QUẢ: Dict có thay đổi tại chỗ không: True
+
+# Ví dụ 1.3: Kiểm tra kiểu dữ liệu an toàn trước khi tính toán
+gia = "250"  # Dữ liệu từ API có thể bị gửi dạng chuỗi
+if isinstance(gia, (int, float)):
+    tong = gia * 2
+else:
+    tong = float(gia) * 2
+print("Tổng tiền:", tong)
+# KẾT QUẢ: Tổng tiền: 500.0
+
+# Ví dụ 1.4: Phân biệt sao chép gán (tham chiếu) vs sao chép thực tế của List
+list_a = [1, 2, 3]
+list_b = list_a          # Gán tham chiếu
+list_c = list_a.copy()   # Copy độc lập
+list_a[0] = 99
+print("b:", list_b, "| c:", list_c)
+# KẾT QUẢ: b: [99, 2, 3] | c: [1, 2, 3]
+
+# Ví dụ 1.5: Sử dụng id() để tìm hiểu cơ chế quản lý dữ liệu số nhỏ (-5 đến 256)
+x = 250
+y = 250
+print("Dùng chung vùng nhớ:", x is y)
+# KẾT QUẢ: Dùng chung vùng nhớ: True
+
+
+--- LESSON 2: NUMERIC DATA TYPES ---
+
+# Ví dụ 2.1: Tính toán chia gà vào chuồng (phép chia nguyên và dư)
+so_ga = 25
+so_chuong = 6
+ga_moi_chuong = so_ga // so_chuong
+ga_du = so_ga % so_chuong
+print(f"Mỗi chuồng: {ga_moi_chuong} con | Dư ngoài: {ga_du} con")
+# KẾT QUẢ: Mỗi chuồng: 4 con | Dư ngoài: 1 con
+
+# Ví dụ 2.2: Tính lãi kép sau 3 năm
+von_ban_dau = 1000.0  # USD
+lai_suat = 0.07  # 7% một năm
+von_sau_3_nam = von_ban_dau * ((1 + lai_suat) ** 3)
+print(f"Vốn tích lũy: ${von_sau_3_nam:.2f}")
+# KẾT QUẢ: Vốn tích lũy: $1225.04
+
+# Ví dụ 2.3: Đánh giá logic kiểm tra điều kiện cấp quyền
+tuoi = 19
+co_bang_lai = True
+co_quyen_lai = (tuoi >= 18) and co_bang_lai
+print("Có quyền lái xe:", co_quyen_lai)
+# KẾT QUẢ: Có quyền lái xe: True
+
+# Ví dụ 2.4: Chuyển đổi an toàn từ số thực sang số nguyên khi thanh toán lẻ
+gia_vnd = 120500.85
+gia_chan = int(gia_vnd)
+print("Thanh toán tiền chẵn:", gia_chan)
+# KẾT QUẢ: Thanh toán tiền chẵn: 120500
+
+# Ví dụ 2.5: Đánh giá logic thứ tự ưu tiên giữa toán tử so sánh và toán tử logic
+x = 10
+y = 20
+res = x + 5 > 12 or y - 5 < 10
+print("Kết quả:", res)
+# KẾT QUẢ: Kết quả: True (Tính toán số học -> So sánh -> Logic OR)
+
+
+--- LESSON 3: STRING DATA TYPE ---
+
+# Ví dụ 3.1: Trích xuất tên miền từ một địa chỉ Email bằng slicing
+email = "hocvien_an@jetking.edu.vn"
+vi_tri_at = email.index("@")
+ten_mien = email[vi_tri_at + 1:]
+print("Tên miền:", ten_mien)
+# KẾT QUẢ: Tên miền: jetking.edu.vn
+
+# Ví dụ 3.2: Đảo ngược tên của một tập tin và kiểm tra định dạng
+filename = "report_2026.pdf"
+uo_nguoc = filename[::-1]
+print("Đảo ngược:", uo_nguoc)
+# KẾT QUẢ: Đảo ngược: fdP.6202_troper
+
+# Ví dụ 3.3: Tạo mã số thẻ VIP kết hợp nối chuỗi và nhân bản kí tự ẩn
+ma_vung = "VN"
+id_so = "1234"
+print(ma_vung + "-" + "*" * 4 + id_so[-2:])
+# KẾT QUẢ: VN-****34
+
+# Ví dụ 3.4: In bảng điểm định dạng thẳng hàng bằng f-string
+mon_hoc = ["Toán", "Vật Lý", "Hóa Học"]
+diem = [8.5, 9.0, 7.75]
+for i in range(3):
+    print(f"Môn học: {mon_hoc[i]:<10} | Điểm: {diem[i]:>5.2f}")
+# KẾT QUẢ:
+# Môn học: Toán       | Điểm:  8.50
+# Môn học: Vật Lý     | Điểm:  9.00
+# Môn học: Hóa Học    | Điểm:  7.75
+
+# Ví dụ 3.5: Chuẩn hóa họ tên người dùng nhập lộn xộn
+input_name = "   nGuyỄN   vĂn    aN   "
+# Gom sạch khoảng trắng thừa, viết hoa chữ cái đầu tiên của mỗi từ
+words = [w.capitalize() for w in input_name.split()]
+clean_name = " ".join(words)
+print(f"Họ tên chuẩn hóa: '{clean_name}'")
+# KẾT QUẢ: Họ tên chuẩn hóa: 'Nguyễn Văn An'
+
+
+--- LESSON 4: TYPE CONVERSION ---
+
+# Ví dụ 4.1: Tính toán hóa đơn từ chuỗi số liệu nhận về qua file text
+luong_mua = "5"
+don_gia = "12.5"
+thanh_tien = int(luong_mua) * float(don_gia)
+print(f"Thành tiền: ${thanh_tien:.2f}")
+# KẾT QUẢ: Thành tiền: $62.50
+
+# Ví dụ 4.2: Tự động chuyển đổi logic (Falsy) khi kiểm tra cấu hình rỗng
+cau_hinh_nguoi_dung = ""  # Chuỗi rỗng
+if not cau_hinh_nguoi_dung:
+    cau_hinh_mac_dinh = "Hà Nội"
+print("Thành phố hiển thị:", cau_hinh_mac_dinh)
+# KẾT QUẢ: Thành phố hiển thị: Hà Nội
+
+# Ví dụ 4.3: Ép kiểu dữ liệu sang boolean để kiểm tra tài khoản hoạt động
+trang_thai_sv = 1  # 1 là hoạt động, 0 là khóa
+print("Tài khoản mở:", bool(trang_thai_sv))
+# KẾT QUẢ: Tài khoản mở: True
+
+# Ví dụ 4.4: Tính tỉ lệ hoàn thành nhiệm vụ và ép kiểu phần trăm
+so_task_xong = 7
+tong_task = 9
+phan_tram = int((so_task_xong / tong_task) * 100)
+print(f"Tiến độ hoàn thành: {phan_tram}%")
+# KẾT QUẢ: Tiến độ hoàn thành: 77%
+
+# Ví dụ 4.5: Xử lý an toàn khi người dùng nhập số thực dạng chuỗi vào hàm int()
+input_so = "45.8"
+try:
+    so_nguyen = int(input_so)
+except ValueError:
+    # Phải chuyển qua float trước rồi mới ép sang int
+    so_nguyen = int(float(input_so))
+print("Số nguyên quy đổi:", so_nguyen)
+# KẾT QUẢ: Số nguyên quy đổi: 45
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 3: OPERATORS, EXPRESSIONS & ERROR HANDLING FUNDAMENTALS
+-----------------------------------------------------------------------------
+
+--- LESSON 1: INTRODUCTION TO PYTHON OPERATORS ---
+
+# Ví dụ 1.1: Phép toán kiểm tra số chẵn lẻ dùng toán tử chia dư
+so = 2026
+la_so_chan = (so % 2 == 0)
+print(f"Số {so} là số chẵn:", la_so_chan)
+# KẾT QUẢ: Số 2026 là số chẵn: True
+
+# Ví dụ 1.2: Sử dụng toán tử so sánh để lọc độ tuổi lao động
+tuoi = 25
+la_tuoi_lao_dong = (tuoi >= 18) and (tuoi <= 60)
+print("Đủ tuổi lao động:", la_tuoi_lao_dong)
+# KẾT QUẢ: Đủ tuổi lao động: True
+
+# Ví dụ 1.3: Toán tử so sánh khác (!=) ứng dụng trong đăng nhập mật khẩu
+mat_khau_cu = "123456"
+mat_khau_moi = "123456"
+mat_khau_hop_le = (mat_khau_moi != mat_khau_cu)
+print("Mật khẩu mới hợp lệ:", mat_khau_hop_le)
+# KẾT QUẢ: Mật khẩu mới hợp lệ: False
+
+# Ví dụ 1.4: Phép toán số học lũy thừa tính diện tích lập phương
+canh = 3
+the_tich = canh ** 3
+print("Thể tích lập phương:", the_tich)
+# KẾT QUẢ: Thể tích lập phương: 27
+
+# Ví dụ 1.5: Sử dụng toán tử gán nhân để tăng gấp đôi giới hạn bộ nhớ
+limit = 1024
+limit *= 2
+print("Limit mới:", limit)
+# KẾT QUẢ: Limit mới: 2048
+
+
+--- LESSON 2: TYPES OF OPERATORS ---
+
+# Ví dụ 2.1: Kết hợp toán tử logic để kiểm tra năm nhuận
+nam = 2024
+# Năm nhuận chia hết cho 4, không chia hết cho 100 trừ khi chia hết cho 400
+la_nam_nhuan = (nam % 4 == 0 and nam % 100 != 0) or (nam % 400 == 0)
+print(f"Năm {nam} là năm nhuận:", la_nam_nhuan)
+# KẾT QUẢ: Năm 2024 là năm nhuận: True
+
+# Ví dụ 2.2: Toán tử thành viên (in) kiểm tra phần mở rộng file
+allowed_extensions = ["jpg", "png", "gif"]
+upload_file = "avatar.png"
+ext = upload_file.split(".")[-1]
+print("File được phép tải lên:", ext in allowed_extensions)
+# KẾT QUẢ: File được phép tải lên: True
+
+# Ví dụ 2.3: Toán tử định danh (is) kiểm tra giá trị None
+response = None
+if response is None:
+    print("Không nhận được dữ liệu phản hồi!")
+# KẾT QUẢ: Không nhận được dữ liệu phản hồi!
+
+# Ví dụ 2.4: Toán tử Bitwise kiểm tra quyền của người dùng (Read, Write, Execute)
+READ, WRITE, EXECUTE = 4, 2, 1  # Dạng nhị phân: 100, 010, 001
+quyen_hien_tai = READ | WRITE    # Có quyền đọc và ghi (nhị phân: 110)
+print("Có quyền Ghi:", bool(quyen_hien_tai & WRITE))
+print("Có quyền Thực thi:", bool(quyen_hien_tai & EXECUTE))
+# KẾT QUẢ:
+# Có quyền Ghi: True
+# Có quyền Thực thi: False
+
+# Ví dụ 2.5: Phép dịch bit (<<) để nhân 2 nhanh chóng
+so = 8
+nhan_hai = so << 1
+print("Kết quả nhân 2:", nhan_hai)
+# KẾT QUẢ: Kết quả nhân 2: 16
+
+
+--- LESSON 3: EXPRESSIONS AND OPERATOR PRECEDENCE ---
+
+# Ví dụ 3.1: Ưu tiên toán tử so sánh trước toán tử logic
+x = 5
+y = 10
+res = x < 10 and y > 5
+# Thực tế: (x < 10) and (y > 5)
+print("Kết quả logic:", res)
+# KẾT QUẢ: Kết quả logic: True
+
+# Ví dụ 3.2: Dùng ngoặc đơn để thay đổi thứ tự tính thuế giảm giá
+gia = 100
+giam_gia = 20
+thue = 0.1
+# Sai: tong = gia - giam_gia * 1 + thue
+# Đúng:
+tong = (gia - giam_gia) * (1 + thue)
+print("Giá trị hóa đơn:", tong)
+# KẾT QUẢ: Giá trị hóa đơn: 88.0
+
+# Ví dụ 3.3: Kết hợp toán tử số học và toán tử so sánh
+a = 15
+b = 10
+res = a - 5 >= b
+# Thực tế: (a - 5) >= b
+print("Kết quả:", res)
+# KẾT QUẢ: Kết quả: True
+
+# Ví dụ 3.4: Thứ tự ưu tiên của các toán tử so sánh (tính kết hợp)
+print(1 < 2 < 3)  # Tương đương: (1 < 2) and (2 < 3)
+# KẾT QUẢ: True
+
+# Ví dụ 3.5: Tính kết hợp lũy thừa từ phải qua trái
+print(2 ** 3 ** 2)  # Tương đương: 2 ** (3 ** 2) = 2 ** 9
+# KẾT QUẢ: 512
+
+
+--- LESSON 4: ERRORS IN PYTHON ---
+
+# Ví dụ 4.1: Xử lý an toàn khi chia số liệu nhập vào (tránh ZeroDivisionError)
+a = 10
+b = 0  # Giả sử người dùng nhập 0
+if b == 0:
+    print("Mẫu số bằng 0, không chia được. Trả về kết quả mặc định: 0")
+else:
+    print(a / b)
+# KẾT QUẢ: Mẫu số bằng 0, không chia được. Trả về kết quả mặc định: 0
+
+# Ví dụ 4.2: Tránh lỗi định chỉ mục (IndexError) bằng cách kiểm tra độ dài list
+lst = [10, 20]
+vi_tri = 2  # Chỉ số ngoài phạm vi
+if vi_tri < len(lst):
+    print(lst[vi_tri])
+else:
+    print(f"Lỗi: Vị trí {vi_tri} không tồn tại trong danh sách!")
+# KẾT QUẢ: Lỗi: Vị trí 2 không tồn tại trong danh sách!
+
+# Ví dụ 4.3: Tránh lỗi gọi sai khóa trong Dictionary (KeyError)
+kho = {"cam": 50, "tao": 30}
+san_pham = "xoai"
+if san_pham in kho:
+    print(f"Số lượng: {kho[san_pham]}")
+else:
+    print(f"Cảnh báo: Sản phẩm '{san_pham}' không có trong kho!")
+# KẾT QUẢ: Cảnh báo: Sản phẩm 'xoai' không có trong kho!
+
+# Ví dụ 4.4: Sửa lỗi Logic khi tính chu vi hình chữ nhật
+dai = 10
+rong = 5
+# Lỗi logic: chu_vi = dai + rong * 2  --> Sai vì thiếu ngoặc
+chu_vi = (dai + rong) * 2
+print("Chu vi đúng:", chu_vi)
+# KẾT QUẢ: Chu vi đúng: 30
+
+# Ví dụ 4.5: Phát hiện lỗi định dạng kiểu dữ liệu bằng thử nghiệm (try-except)
+try:
+    so_dien_thoai = int("0912-345-678".replace("-", ""))
+    print("SĐT hợp lệ:", so_dien_thoai)
+except ValueError:
+    print("SĐT chứa ký tự không hợp lệ!")
+# KẾT QUẢ: SĐT hợp lệ: 912345678
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 4: CONTROL FLOW AND LOOPING
+-----------------------------------------------------------------------------
+
+--- LESSON 1: CONDITIONAL STATEMENTS ---
+
+# Ví dụ 1.1: Phân loại nhóm người dùng theo tuổi và hiển thị quyền
+tuoi = 16
+if tuoi >= 18:
+    print("Có quyền bầu cử và lái xe")
+elif tuoi >= 16:
+    print("Chỉ có quyền thi bằng lái xe máy nhỏ")
+else:
+    print("Chưa đủ tuổi được cấp quyền")
+# KẾT QUẢ: Chỉ có quyền thi bằng lái xe máy nhỏ
+
+# Ví dụ 1.2: Xác định mùa dựa vào tháng trong năm
+thang = 10
+if thang in [12, 1, 2]:
+    print("Mùa Đông")
+elif thang in [3, 4, 5]:
+    print("Mùa Xuân")
+elif thang in [6, 7, 8]:
+    print("Mùa Hạ")
+else:
+    print("Mùa Thu")
+# KẾT QUẢ: Mùa Thu
+
+# Ví dụ 1.3: Kiểm tra thông tin tài khoản hợp lệ (Lồng ghép điều kiện)
+username = "admin"
+password = "123"
+if username == "admin":
+    if password == "1234":
+        print("Đăng nhập thành công!")
+    else:
+        print("Mật khẩu sai!")
+else:
+    print("Tài khoản không tồn tại!")
+# KẾT QUẢ: Mật khẩu sai!
+
+# Ví dụ 1.4: Tính tiền điện lũy tiến theo mức tiêu thụ
+kwh = 120
+tien = 0
+if kwh <= 50:
+    tien = kwh * 1500
+elif kwh <= 100:
+    tien = (50 * 1500) + (kwh - 50) * 2000
+else:
+    tien = (50 * 1500) + (50 * 2000) + (kwh - 100) * 3000
+print(f"Tổng tiền điện: {tien} VND")
+# KẾT QUẢ: Tổng tiền điện: 235000 VND
+
+# Ví dụ 1.5: Sử dụng biểu thức điều kiện rút gọn để lấy giá trị lớn nhất
+a = 15
+b = 20
+max_val = a if a > b else b
+print("Giá trị lớn nhất là:", max_val)
+# KẾT QUẢ: Giá trị lớn nhất là: 20
+
+
+--- LESSON 2: LOOPING CONSTRUCTS ---
+
+# Ví dụ 2.1: Tính tổng các số chẵn trong khoảng từ 1 đến 10 bằng vòng lặp while
+tong = 0
+i = 1
+while i <= 10:
+    if i % 2 == 0:
+        tong += i
+    i += 1
+print("Tổng số chẵn:", tong)
+# KẾT QUẢ: Tổng số chẵn: 30
+
+# Ví dụ 2.2: Duyệt và in các ký tự viết hoa trong một chuỗi
+van_ban = "Hoc Lập Trình Python"
+viet_hoa = []
+for char in van_ban:
+    if char.isupper():
+        viet_hoa.append(char)
+print("Ký tự viết hoa:", viet_hoa)
+# KẾT QUẢ: Ký tự viết hoa: ['H', 'L', 'T', 'P']
+
+# Ví dụ 2.3: In danh sách số chia hết cho 3 bằng cách sử dụng range(start, stop, step)
+print("Số chia hết cho 3:")
+for i in range(3, 16, 3):
+    print(i, end=" ")
+print()
+# KẾT QUẢ:
+# Số chia hết cho 3:
+# 3 6 9 12 15
+
+# Ví dụ 2.4: Đếm số lượng từ có độ dài trên 4 ký tự
+cau = "Tôi học lập trình Python"
+count = 0
+for word in cau.split():
+    if len(word) > 4:
+        count += 1
+print("Số từ dài hơn 4 ký tự:", count)
+# KẾT QUẢ: Số từ dài hơn 4 ký tự: 2 (lập, trình, Python)
+
+# Ví dụ 2.5: Vòng lặp lồng nhau vẽ hình tam giác sao (*)
+hang = 4
+for i in range(1, hang + 1):
+    for j in range(i):
+        print("*", end="")
+    print()
+# KẾT QUẢ:
+# *
+# **
+# ***
+# ****
+
+
+--- LESSON 3: LOOP CONTROL STATEMENTS ---
+
+# Ví dụ 3.1: Tìm kiếm số hoàn hảo đầu tiên chia hết cho 7 trong khoảng (break)
+for i in range(1, 100):
+    if i % 7 == 0 and i % 5 == 0:
+        print("Số nhỏ nhất chia hết cho 5 và 7 là:", i)
+        break
+# KẾT QUẢ: Số nhỏ nhất chia hết cho 5 và 7 là: 35
+
+# Ví dụ 3.2: In danh sách loại trừ các số chia hết cho 3 (continue)
+for i in range(1, 8):
+    if i % 3 == 0:
+        continue
+    print(i, end=" ")
+print()
+# KẾT QUẢ: 1 2 4 5 7
+
+# Ví dụ 3.3: Sử dụng vòng lặp else để kiểm tra số nguyên tố
+n = 13
+for i in range(2, n):
+    if n % i == 0:
+        print(f"{n} không là số nguyên tố")
+        break
+else:
+    print(f"{n} là số nguyên tố")
+# KẾT QUẢ: 13 là số nguyên tố
+
+# Ví dụ 3.4: Bỏ qua các giá trị rỗng trong danh sách dữ liệu đầu vào
+danh_sach = ["Bàn", "", "Ghế", None, "Tủ"]
+clean_lst = []
+for item in danh_sach:
+    if not item:
+        continue
+    clean_lst.append(item)
+print("Danh sách sạch:", clean_lst)
+# KẾT QUẢ: Danh sách sạch: ['Bàn', 'Ghế', 'Tủ']
+
+# Ví dụ 3.5: Cấu trúc pass làm rỗng logic xử lý của cấu trúc rẽ nhánh bên trong vòng lặp
+for i in range(1, 5):
+    if i % 2 == 0:
+        pass  # Không làm gì với số chẵn
+    else:
+        print(f"Số lẻ: {i}")
+# KẾT QUẢ:
+# Số lẻ: 1
+# Số lẻ: 3
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 5: PYTHON CORE DATA STRUCTURES
+-----------------------------------------------------------------------------
+
+--- LESSON 1: INTRODUCTION TO DATA STRUCTURES ---
+
+# Ví dụ 1.1: Quản lý hàng đợi (Queue) xe ra vào cổng kiểm soát (List)
+hang_doi = []
+hang_doi.append("Xe máy A")  # Vào hàng đợi
+hang_doi.append("Xe máy B")
+print("Hàng xe:", hang_doi)
+xe_ra = hang_doi.pop(0)       # Xe vào trước ra trước
+print(f"Xe {xe_ra} đã qua cổng | Còn lại: {hang_doi}")
+# KẾT QUẢ:
+# Hàng xe: ['Xe máy A', 'Xe máy B']
+# Xe Xe máy A đã qua cổng | Còn lại: ['Xe máy B']
+
+# Ví dụ 1.2: Sử dụng Set để lọc nhanh các mã nhân viên trùng lặp trong log
+logs = ["NV01", "NV02", "NV01", "NV03", "NV02"]
+danh_sach_duy_nhat = list(set(logs))
+print("Nhân viên hoạt động hôm nay:", sorted(danh_sach_duy_nhat))
+# KẾT QUẢ: Nhân viên hoạt động hôm nay: ['NV01', 'NV02', 'NV03']
+
+# Ví dụ 1.3: Lưu trữ tọa độ bản đồ không cho phép sửa đổi (Tuple)
+vi_tri_kho = (21.0285, 105.8542)  # Vĩ độ, Kinh độ của Hà Nội
+print(f"Tọa độ kho hàng chính: Vĩ độ {vi_tri_kho[0]} | Kinh độ {vi_tri_kho[1]}")
+# KẾT QUẢ: Tọa độ kho hàng chính: Vĩ độ 21.0285 | Kinh độ 105.8542
+
+# Ví dụ 1.4: Tra cứu nhanh đơn giá sản phẩm bằng Dictionary
+bang_gia = {"Sách": 15, "Bút": 2, "Vở": 5}
+mua_hang = "Vở"
+print(f"Đơn giá của '{mua_hang}' là: ${bang_gia[mua_hang]}")
+# KẾT QUẢ: Đơn giá của 'Vở' là: $5
+
+# Ví dụ 1.5: Lưu trữ danh sách học viên chứa thông tin cấu trúc phức tạp
+hoc_vien = [
+    {"ten": "An", "diem": [8.5, 9.0]},
+    {"ten": "Bình", "diem": [7.0, 8.0]}
+]
+print(f"Điểm thi môn 2 của {hoc_vien[0]['ten']}: {hoc_vien[0]['diem'][1]}")
+# KẾT QUẢ: Điểm thi môn 2 của An: 9.0
+
+
+--- LESSON 2: INTRODUCTION TO LISTS ---
+
+# Ví dụ 2.1: Xây dựng giỏ hàng (Shopping Cart) cơ bản có thêm, kiểm tra và xóa
+gio_hang = ["Sữa", "Bánh mì"]
+# Thêm hàng mới
+gio_hang.append("Trứng")
+# Kiểm tra nếu có sẵn Sữa thì xóa đi đổi loại khác
+if "Sữa" in gio_hang:
+    gio_hang.remove("Sữa")
+print("Giỏ hàng cuối cùng:", gio_hang)
+# KẾT QUẢ: Giỏ hàng cuối cùng: ['Bánh mì', 'Trứng']
+
+# Ví dụ 2.2: So sánh giá trị lớn nhất trong mảng với dữ liệu nhập vào (Input)
+danh_sach_diem = [85, 92, 78, 65, 89]
+nhap_diem = "88"  # Giả lập nhập từ ô input của người dùng
+diem_can_so = int(nhap_diem)
+max_diem = max(danh_sach_diem)
+if diem_can_so > max_diem:
+    print(f"Điểm nhập {diem_can_so} là điểm cao kỷ lục mới!")
+else:
+    print(f"Điểm cao nhất hiện tại vẫn là {max_diem} (Điểm nhập: {diem_can_so})")
+# KẾT QUẢ: Điểm cao nhất hiện tại vẫn là 92 (Điểm nhập: 88)
+
+# Ví dụ 2.3: Lọc lấy các số nguyên dương lớn hơn 10 từ một danh sách
+day_so = [4, 12, 9, 23, 15, 3]
+day_loc = [so for so in day_so if so > 10]
+print("Các số lớn hơn 10:", day_loc)
+# KẾT QUẢ: Các số lớn hơn 10: [12, 23, 15]
+
+# Ví dụ 2.4: Ghép đan xen hai danh sách cùng độ dài (Họ và Tên)
+ho = ["Nguyễn", "Trần", "Lê"]
+ten = ["Anh", "Bình", "Chính"]
+ho_va_ten = []
+for i in range(len(ho)):
+    ho_va_ten.append(ho[i] + " " + ten[i])
+print("Họ và tên ghép:", ho_va_ten)
+# KẾT QUẢ: Họ và tên ghép: ['Nguyễn Anh', 'Trần Bình', 'Lê Chính']
+
+# Ví dụ 2.5: Tìm và loại bỏ tất cả các phần tử trùng lặp trong list mà vẫn giữ nguyên thứ tự
+du_lieu = [1, 3, 2, 3, 1, 4, 2]
+doc_doc = []
+for item in du_lieu:
+    if item not in doc_doc:
+        doc_doc.append(item)
+print("Dữ liệu độc nhất giữ nguyên thứ tự:", doc_doc)
+# KẾT QUẢ: Dữ liệu độc nhất giữ nguyên thứ tự: [1, 3, 2, 4]
+
+
+--- LESSON 3: INTRODUCTION TO TUPLES ---
+
+# Ví dụ 3.1: Sử dụng Tuple làm khóa (Key) trong Dictionary (Vì Tuple là Immutable)
+# Dùng tọa độ (kinh độ, vĩ độ) làm khóa để tra cứu tên địa điểm
+kho_tọa_do = {
+    (21.0285, 105.8542): "Hồ Gươm",
+    (10.7626, 106.6602): "Chợ Bến Thành"
+}
+target = (21.0285, 105.8542)
+print("Địa danh tra cứu:", kho_tọa_do.get(target))
+# KẾT QUẢ: Địa danh tra cứu: Hồ Gươm
+
+# Ví dụ 3.2: Hàm trả về thống kê số học (Min, Max, Sum) dưới dạng Tuple và mở gói
+def thong_ke(lst):
+    return min(lst), max(lst), sum(lst)
+data = [14, 5, 29, 8, 12]
+nho_nhat, lon_nhat, tong = thong_ke(data)
+print(f"Min: {nho_nhat} | Max: {lon_nhat} | Tong: {tong}")
+# KẾT QUẢ: Min: 5 | Max: 29 | Tong: 68
+
+# Ví dụ 3.3: Hoán đổi giá trị hai phần tử trong List sử dụng cơ chế Unpacking của Tuple
+A = ["Trái", "Phải"]
+A[0], A[1] = A[1], A[0]
+print("Mảng sau khi hoán đổi:", A)
+# KẾT QUẢ: Mảng sau khi hoán đổi: ['Phải', 'Trái']
+
+# Ví dụ 3.4: Duyệt qua danh sách các bộ dữ liệu học viên để in báo cáo
+danh_sach = [
+    ("An", 20, "IT"),
+    ("Bình", 22, "Kinh tế")
+]
+for ten, tuoi, nganh in danh_sach:
+    print(f"SV: {ten} | {tuoi}t | Ngành: {nganh}")
+# KẾT QUẢ:
+# SV: An | 20t | Ngành: IT
+# SV: Bình | 22t | Ngành: Kinh tế
+
+# Ví dụ 3.5: Sử dụng Tuple để lưu cấu hình ứng dụng không cho thay đổi
+config = ("192.168.1.1", 8080)
+# Thử chỉnh sửa sẽ gây lỗi, giúp bảo vệ dữ liệu cổng kết nối
+try:
+    config[1] = 9000
+except TypeError:
+    print("Cảnh báo: Không thể sửa đổi cổng kết nối của Tuple cấu hình!")
+# KẾT QUẢ: Cảnh báo: Không thể sửa đổi cổng kết nối của Tuple cấu hình!
+
+
+--- LESSON 4: INTRODUCTION TO SETS ---
+
+# Ví dụ 4.1: Tìm danh sách bạn chung (Mutual Friends) giữa hai tài khoản người dùng
+ban_an = {"Bình", "Minh", "Nam", "Vy"}
+ban_vy = {"Nam", "Kiên", "Bình", "Sơn"}
+ban_chung = ban_an & ban_vy  # Phép giao
+print("Bạn chung của An và Vy:", sorted(list(ban_chung)))
+# KẾT QUẢ: Bạn chung của An và Vy: ['Bình', 'Nam']
+
+# Ví dụ 4.2: Gợi ý kết bạn mới (Người là bạn của Vy nhưng chưa là bạn của An)
+goi_y = ban_vy - ban_an  # Phép hiệu
+print("Gợi ý kết bạn cho An:", sorted(list(goi_y)))
+# KẾT QUẢ: Gợi ý kết bạn cho An: ['Kiên', 'Sơn']
+
+# Ví dụ 4.3: Đếm số lượng từ vựng độc nhất xuất hiện trong một đoạn văn
+doan_van = "học học nữa học mãi"
+tu_vung = set(doan_van.split())
+print("Số từ vựng độc nhất:", len(tu_vung), tu_vung)
+# KẾT QUẢ: Số từ vựng độc nhất: 3 {'mãi', 'học', 'nữa'}
+
+# Ví dụ 4.4: Lọc bỏ các tài khoản nằm trong Danh sách chặn (Blacklist)
+all_users = {"user1", "user2", "user3", "user4"}
+blacklist = {"user2", "user4"}
+allowed_users = all_users - blacklist
+print("Tài khoản hợp lệ:", sorted(list(allowed_users)))
+# KẾT QUẢ: Tài khoản hợp lệ: ['user1', 'user3']
+
+# Ví dụ 4.5: Tìm các sản phẩm chỉ có ở 1 trong 2 cửa hàng (không có ở cả hai)
+store_A = {"Táo", "Cam", "Lê"}
+store_B = {"Cam", "Xoài", "Táo"}
+san_pham_rieng = store_A ^ store_B  # Phép hiệu đối xứng
+print("Sản phẩm chỉ bán ở 1 cửa hàng:", san_pham_rieng)
+# KẾT QUẢ: Sản phẩm chỉ bán ở 1 cửa hàng: {'Xoài', 'Lê'}
+
+
+--- LESSON 5: INTRODUCTION TO DICTIONARIES ---
+
+# Ví dụ 5.1: Quản lý kho hàng (Thêm sản phẩm mới, cập nhật số lượng nếu trùng)
+kho = {"Táo": 50, "Cam": 30}
+phieu_nhap = [("Táo", 20), ("Lê", 15)]
+for sp, sl in phieu_nhap:
+    if sp in kho:
+        kho[sp] += sl  # Cộng thêm số lượng
+    else:
+        kho[sp] = sl   # Thêm mới sản phẩm
+print("Kho hàng sau khi nhập:", kho)
+# KẾT QUẢ: Kho hàng sau khi nhập: {'Táo': 70, 'Cam': 30, 'Lê': 15}
+
+# Ví dụ 5.2: Đếm tần suất xuất hiện của các từ trong một danh sách
+words = ["it", "data", "it", "web", "data", "it"]
+count_dict = {}
+for w in words:
+    count_dict[w] = count_dict.get(w, 0) + 1
+print("Tần suất từ:", count_dict)
+# KẾT QUẢ: Tần suất từ: {'it': 3, 'data': 2, 'web': 1}
+
+# Ví dụ 5.3: Truy cập dữ liệu lồng nhau an toàn từ định dạng giống JSON
+api_response = {
+    "status": "success",
+    "data": {
+        "user": {
+            "name": "Hoàng",
+            "roles": ["admin", "editor"]
+        }
+    }
+}
+# Lấy quyền đầu tiên của user một cách an toàn
+roles = api_response.get("data", {}).get("user", {}).get("roles", [])
+role_uu_tien = roles[0] if roles else "guest"
+print("Quyền ưu tiên:", role_uu_tien)
+# KẾT QUẢ: Quyền ưu tiên: admin
+
+# Ví dụ 5.4: Đảo ngược khóa (Key) và giá trị (Value) của Dictionary
+ma_code = {"VN": "Việt Nam", "EN": "Nước Anh"}
+ten_nuoc_sang_ma = {v: k for k, v in ma_code.items()}
+print("Từ điển đảo ngược:", ten_nuoc_sang_ma)
+# KẾT QUẢ: Từ điển đảo ngược: {'Việt Nam': 'VN', 'Nước Anh': 'EN'}
+
+# Ví dụ 5.5: Gộp hai hóa đơn mua hàng của khách và cộng dồn số tiền
+hoa_don_1 = {"Bánh": 10, "Kẹo": 15}
+hoa_don_2 = {"Kẹo": 20, "Sữa": 30}
+tong_hoa_don = hoa_don_1.copy()
+for sp, tien in hoa_don_2.items():
+    tong_hoa_don[sp] = tong_hoa_don.get(sp, 0) + tien
+print("Hóa đơn tổng hợp:", tong_hoa_don)
+# KẾT QUẢ: Hóa đơn tổng hợp: {'Bánh': 10, 'Kẹo': 35, 'Sữa': 30}
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 6: FUNCTIONS IN PYTHON
+-----------------------------------------------------------------------------
+
+--- LESSON 1: UNDERSTANDING FUNCTIONS ---
+
+# Ví dụ 1.1: Viết hàm chuẩn hóa địa chỉ email người dùng
+def chuan_hoa_email(raw_email):
+    return raw_email.strip().lower()
+print(chuan_hoa_email("  AN_NGUYEN@JetKing.EDU.VN  "))
+# KẾT QUẢ: an_nguyen@jetking.edu.vn
+
+# Ví dụ 1.2: Hàm tính tổng số tiền thanh toán sau chiết khấu
+def tinh_thanh_toan(tong_tien, phan_tram_giam):
+    so_tien_giam = tong_tien * (phan_tram_giam / 100)
+    return tong_tien - so_tien_giam
+print(f"Phải trả: ${tinh_thanh_toan(200, 15):.2f}")
+# KẾT QUẢ: Phải trả: $170.00
+
+# Ví dụ 1.3: Hàm tìm kiếm và đếm số lượng từ chỉ định trong câu
+def dem_tu(cau, tu_tim):
+    danh_sach_tu = cau.lower().split()
+    return danh_sach_tu.count(tu_tim.lower())
+print("Số lần xuất hiện:", dem_tu("Học lập trình Python rất vui và lập trình rất hữu ích", "lập trình"))
+# KẾT QUẢ: Số lần xuất hiện: 2
+
+# Ví dụ 1.4: Hàm kiểm tra độ an toàn của mật khẩu người dùng nhập vào
+def mat_khau_manh(password):
+    if len(password) < 8:
+        return False
+    co_so = any(char.isdigit() for char in password)
+    co_hoa = any(char.isupper() for char in password)
+    return co_so and co_hoa
+print("Mật khẩu 'P@ss1234' mạnh:", mat_khau_manh("P@ss1234"))
+# KẾT QUẢ: Mật khẩu 'P@ss1234' mạnh: True
+
+# Ví dụ 1.5: Hàm kiểm tra xem danh sách điểm đầu vào có học viên nào bị trượt không
+def co_hoc_vien_truot(day_diem, diem_chuan=5.0):
+    # Trả về True nếu có ít nhất một điểm nhỏ hơn điểm chuẩn
+    return any(d < diem_chuan for d in day_diem)
+print("Có người trượt:", co_hoc_vien_truot([6.5, 7.0, 4.5, 8.0]))
+# KẾT QUẢ: Có người trượt: True
+
+
+--- LESSON 2: FUNCTIONS WITH PARAMETERS AND ARGUMENTS ---
+
+# Ví dụ 2.1: Hàm định dạng tin nhắn hệ thống gửi đối số linh hoạt
+def send_alert(message, level="INFO", user="SYSTEM"):
+    return f"[{level}] (User: {user}) - {message}"
+print(send_alert("Bộ nhớ đầy 90%", level="WARNING"))
+# KẾT QUẢ: [WARNING] (User: SYSTEM) - Bộ nhớ đầy 90%
+
+# Ví dụ 2.2: Tránh lỗi tham số mặc định List rỗng khi lưu nhật ký hệ thống
+def ghi_log(event, logs=None):
+    if logs is None:
+        logs = []
+    logs.append(f"Event: {event}")
+    return logs
+session1 = ghi_log("Login")
+session2 = ghi_log("Logout")
+print("Session 1:", session1, "| Session 2:", session2)
+# KẾT QUẢ: Session 1: ['Event: Login'] | Session 2: ['Event: Logout']
+
+# Ví dụ 2.3: Viết hàm tính tổng điểm thi nhận số lượng môn thi bất kỳ (*args)
+def tinh_diem_tong(*diem_thi):
+    return sum(diem_thi)
+print("Tổng điểm 3 môn:", tinh_diem_tong(8.5, 9.0, 7.5))
+# KẾT QUẢ: Tổng điểm 3 môn: 25.0
+
+# Ví dụ 2.4: Hàm lưu thông tin hồ sơ khách hàng gửi tham số dạng từ khóa bất kỳ (**kwargs)
+def tao_ho_so(ten, **thong_tin_them):
+    ho_so = {"ten": ten}
+    ho_so.update(thong_tin_them)
+    return ho_so
+print(tao_ho_so("Bình", tuoi=25, nganh="IT", thanh_pho="Hồ Chí Minh"))
+# KẾT QUẢ: {'ten': 'Bình', 'tuoi': 25, 'nganh': 'IT', 'thanh_pho': 'Hồ Chí Minh'}
+
+# Ví dụ 2.5: Hàm kết hợp đồng thời tham số thường, *args và **kwargs
+def process_data(action, *args, **kwargs):
+    print(f"Action: {action} | Args: {args} | Kwargs: {kwargs}")
+process_data("Upload", "file1.txt", "file2.txt", folder="root", secure=True)
+# KẾT QUẢ: Action: Upload | Args: ('file1.txt', 'file2.txt') | Kwargs: {'folder': 'root', 'secure': True}
+
+
+--- LESSON 3: RETURN VALUES AND FUNCTION SCOPE ---
+
+# Ví dụ 3.1: Hàm phân tích danh sách số liệu trả về cả Min, Max và Trung bình cộng
+def phan_tich_so(numbers):
+    if not numbers:
+        return 0, 0, 0
+    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+nho, lon, tb = phan_tich_so([10, 20, 30, 40])
+print(f"Min: {nho} | Max: {lon} | Avg: {tb}")
+# KẾT QUẢ: Min: 10 | Max: 40 | Avg: 25.0
+
+# Ví dụ 3.2: Sử dụng từ khóa global để đếm số lần gọi hàm trong hệ thống
+dem_goi_ham = 0
+def handle_request():
+    global dem_goi_ham
+    dem_goi_ham += 1
+handle_request()
+handle_request()
+print("Số lần gọi hàm:", dem_goi_ham)
+# KẾT QUẢ: Số lần gọi hàm: 2
+
+# Ví dụ 3.3: Hàm lồng nhau và cơ chế hoạt động của biến Nonlocal
+def bo_dem_tang():
+    chi_so = 0
+    def tang_mot():
+        nonlocal chi_so
+        chi_so += 1
+        return chi_so
+    return tang_mot
+counter = bo_dem_tang()
+print("Lần 1:", counter(), "| Lần 2:", counter())
+# KẾT QUẢ: Lần 1: 1 | Lần 2: 2
+
+# Ví dụ 3.4: Tránh xung đột tên biến cục bộ và toàn cục
+n = 10  # Toàn cục
+def tinh_toan():
+    n = 5  # Cục bộ trong hàm
+    return n * 2
+print("Hàm trả về:", tinh_toan(), "| Biến toàn cục vẫn là:", n)
+# KẾT QUẢ: Hàm trả về: 10 | Biến toàn cục vẫn là: 10
+
+# Ví dụ 3.5: Phạm vi Built-in (Các hàm tích hợp sẵn của Python)
+# Python tìm biến theo thứ tự LEGB, hàm len là built-in.
+print(len([1, 2, 3]))
+# KẾT QUẢ: 3
+
+
+--- LESSON 4: ADVANCED FUNCTION CONCEPTS ---
+
+# Ví dụ 4.1: Sử dụng Lambda làm bộ lọc nhanh danh sách đơn hàng có giá trị cao
+don_hang = [120, 45, 300, 85, 500]
+don_lon = list(filter(lambda x: x >= 100, don_hang))
+print("Đơn hàng trên $100:", don_lon)
+# KẾT QUẢ: Đơn hàng trên $100: [120, 300, 500]
+
+# Ví dụ 4.2: Tăng giá trị toàn bộ sản phẩm lên 10% bằng lambda và map()
+gia_goc = [10.0, 20.0, 50.0]
+gia_thue = list(map(lambda x: x * 1.1, gia_goc))
+# Làm tròn kết quả 2 chữ số thập phân
+print("Giá sau thuế:", [round(g, 2) for g in gia_thue])
+# KẾT QUẢ: Giá sau thuế: [11.0, 22.0, 55.0]
+
+# Ví dụ 4.3: Viết hàm đệ quy tìm ước chung lớn nhất (UCLN - GCD) của hai số
+def tim_ucln(a, b):
+    if b == 0:
+        return a
+    return tim_ucln(b, a % b)
+print("Ước chung lớn nhất của 48 và 18 là:", tim_ucln(48, 18))
+# KẾT QUẢ: Ước chung lớn nhất của 48 và 18 là: 6
+
+# Ví dụ 4.4: Tính tổng các chữ số của một số nguyên bằng đệ quy
+def tong_chu_so(n):
+    if n < 10:
+        return n
+    return n % 10 + tong_chu_so(n // 10)
+print("Tổng chữ số của 12345 là:", tong_chu_so(12345))
+# KẾT QUẢ: Tổng chữ số của 12345 là: 15
+
+# Ví dụ 4.5: Tạo hàm đệ quy để tính lũy thừa nhanh (a^b)
+def luy_thua_nhanh(a, b):
+    if b == 0:
+        return 1
+    return a * luy_thua_nhanh(a, b - 1)
+print("2^10 = ", luy_thua_nhanh(2, 10))
+# KẾT QUẢ: 2^10 =  1024
+
+
+--- LESSON 5: USER-DEFINED VS. INBUILT FUNCTIONS ---
+
+# Ví dụ 5.1: Hàm tự viết mô phỏng lại chức năng tìm giá trị lớn nhất max()
+def tim_max_tuy_bien(lst):
+    if not lst:
+        return None
+    cuc_dai = lst[0]
+    for item in lst:
+        if item > cuc_dai:
+            cuc_dai = item
+    return cuc_dai
+print(tim_max_tuy_bien([23, 45, 12, 89, 34]))
+# KẾT QUẢ: 89
+
+# Ví dụ 5.2: Tạo mật khẩu ngẫu nhiên độ dài tùy chọn bằng module random và string
+import random
+import string
+def tao_mat_khau_ngau_nhien(do_dai=8):
+    ky_tu = string.ascii_letters + string.digits
+    return "".join(random.choice(ky_tu) for i in range(do_dai))
+pass_moi = tao_mat_khau_ngau_nhien(10)
+print("Mật khẩu 10 kí tự có độ dài khớp:", len(pass_moi) == 10)
+# KẾT QUẢ: True
+
+# Ví dụ 5.3: Đo thời gian chạy thực tế của thuật toán sắp xếp nổi bọt (Bubble Sort)
+import time
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+
+xao_tron = [64, 34, 25, 12, 22, 11, 90]
+t_start = time.perf_counter()
+bubble_sort(xao_tron)
+t_end = time.perf_counter()
+print(f"Mảng đã xếp: {xao_tron} | Thời gian: {(t_end - t_start)*1000:.3f} ms")
+# KẾT QUẢ: Mảng đã xếp: [11, 12, 22, 25, 34, 64, 90] | Thời gian: ... ms
+
+# Ví dụ 5.4: Sử dụng math.gcd và math.isqrt tối ưu hóa phép toán học
+import math
+print("Căn bậc 2 phần nguyên của 15:", math.isqrt(15))
+print("Ước chung lớn nhất (30, 45):", math.gcd(30, 45))
+# KẾT QUẢ:
+# Căn bậc 2 phần nguyên của 15: 3
+# Ước chung lớn nhất (30, 45): 15
+
+# Ví dụ 5.5: Đọc các tham số dòng lệnh tùy biến thông qua sys.argv (giả lập)
+import sys
+# Giả lập danh sách đối số truyền vào script
+sys_args = ["main.py", "--port", "8080", "--secure"]
+port_val = "80"  # Cổng mặc định
+if "--port" in sys_args:
+    vi_tri = sys_args.index("--port")
+    port_val = sys_args[vi_tri + 1]
+print("Cổng kết nối cấu hình:", port_val)
+# KẾT QUẢ: Cổng kết nối cấu hình: 8080
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 7: OBJECT-ORIENTED PROGRAMMING
+-----------------------------------------------------------------------------
+
+--- LESSON 1: INTRODUCTION TO OOP ---
+
+# Ví dụ 1.1: Quản lý thông tin tài khoản ngân hàng cơ bản bằng lớp đối tượng
+class BankAccount:
+    def __init__(self, owner, balance=0.0):
+        self.owner = owner
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance += amount
+        return self.balance
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            return self.balance
+        return "Không đủ tiền!"
+
+acc = BankAccount("Nguyễn Văn An", 1000.0)
+acc.deposit(500.0)
+print(f"Tài khoản: {acc.owner} | Số dư: ${acc.balance}")
+# KẾT QUẢ: Tài khoản: Nguyễn Văn An | Số dư: $1500.0
+
+# Ví dụ 1.2: Quản lý sản phẩm trong giỏ hàng lưu trữ thông tin có cấu trúc
+class Product:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+    def get_total_price(self):
+        return self.price * self.quantity
+
+p1 = Product("Chuột máy tính", 25.0, 2)
+print(f"Tổng tiền sản phẩm '{p1.name}': ${p1.get_total_price():.2f}")
+# KẾT QUẢ: Tổng tiền sản phẩm 'Chuột máy tính': $50.00
+
+# Ví dụ 1.3: Quản lý danh sách học viên và tìm học viên có điểm trung bình cao nhất
+class Student:
+    def __init__(self, name, score_list):
+        self.name = name
+        self.score_list = score_list
+    def get_average_score(self):
+        if not self.score_list:
+            return 0
+        return sum(self.score_list) / len(self.score_list)
+
+students = [
+    Student("An", [8.0, 9.0, 8.5]),
+    Student("Bình", [7.0, 6.5, 8.0]),
+    Student("Minh", [9.0, 9.5, 9.0])
+]
+# Tìm học viên xuất sắc nhất dựa trên điểm trung bình
+top_student = max(students, key=lambda s: s.get_average_score())
+print(f"Học viên xuất sắc nhất: {top_student.name} | Điểm TB: {top_student.get_average_score():.2f}")
+# KẾT QUẢ: Học viên xuất sắc nhất: Minh | Điểm TB: 9.17
+
+# Ví dụ 1.4: Đếm tổng số đối tượng được sinh ra từ lớp sử dụng Class Attribute
+class Worker:
+    total_workers = 0  # Class Attribute làm biến đếm chung
+    def __init__(self, name):
+        self.name = name
+        Worker.total_workers += 1
+
+w1 = Worker("Dũng")
+w2 = Worker("Lan")
+print("Tổng số nhân sự hiện tại:", Worker.total_workers)
+# KẾT QUẢ: Tổng số nhân sự hiện tại: 2
+
+# Ví dụ 1.5: Sử dụng lớp đối tượng để theo dõi trạng thái Bật/Tắt của bóng đèn
+class LightBulb:
+    def __init__(self):
+        self.is_on = False
+    def toggle(self):
+        self.is_on = not self.is_on
+    def get_status(self):
+        return "Bật" if self.is_on else "Tắt"
+
+bulb = LightBulb()
+bulb.toggle()  # Bật
+bulb.toggle()  # Tắt
+bulb.toggle()  # Bật
+print("Trạng thái đèn hiện tại:", bulb.get_status())
+# KẾT QUẢ: Trạng thái đèn hiện tại: Bật
+
+
+--- LESSON 2: ADVANCED OOP CONCEPTS ---
+
+# Ví dụ 2.1: Kế thừa và nạp đè phương thức tính lương của các chức vụ khác nhau
+class Employee:
+    def __init__(self, name, base_salary):
+        self.name = name
+        self.base_salary = base_salary
+    def get_salary(self):
+        return self.base_salary
+
+class Manager(Employee):
+    def __init__(self, name, base_salary, bonus):
+        super().__init__(name, base_salary)
+        self.bonus = bonus
+    def get_salary(self):
+        # Lương quản lý = Lương cơ bản + Lương thưởng quản lý
+        return super().get_salary() + self.bonus
+
+nv = Employee("Hoa", 1000)
+ql = Manager("Sơn", 2000, 500)
+print(f"Lương NV {nv.name}: ${nv.get_salary()} | Lương QL {ql.name}: ${ql.get_salary()}")
+# KẾT QUẢ: Lương NV Hoa: $1000 | Lương QL Sơn: $2500
+
+# Ví dụ 2.2: Đóng gói kiểm soát giá trị nhập vào thuộc tính bằng @property và setter
+class StudentProfile:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age  # Sẽ gọi hàm setter bên dưới
+    @property
+    def age(self):
+        return self._age
+    @age.setter
+    def age(self, value):
+        if value < 0 or value > 100:
+            self._age = 18  # Gán giá trị mặc định nếu không hợp lệ
+        else:
+            self._age = value
+
+sp = StudentProfile("Duy", -5)
+print(f"Học viên: {sp.name} | Tuổi đã tự động chuẩn hóa: {sp.age}")
+# KẾT QUẢ: Học viên: Duy | Tuổi đã tự động chuẩn hóa: 18
+
+# Ví dụ 2.3: Pt tích hệ thống thanh toán qua các phương thức đa hình (Polymorphism)
+class CreditCard:
+    def pay(self, amount): return f"Thanh toán qua Thẻ Tín Dụng: ${amount}"
+class PayPal:
+    def pay(self, amount): return f"Thanh toán qua ví PayPal: ${amount}"
+
+def thuc_hien_thanh_toan(payment_method, amount):
+    print(payment_method.pay(amount))
+
+thuc_hien_thanh_toan(PayPal(), 120)
+thuc_hien_thanh_toan(CreditCard(), 85)
+# KẾT QUẢ:
+# Thanh toán qua ví PayPal: $120
+# Thanh toán qua Thẻ Tín Dụng: $85
+
+# Ví dụ 2.4: Lớp trừu tượng định hình giao diện hệ thống thông báo gửi tin (Abstraction)
+from abc import ABC, abstractmethod
+class MessageSender(ABC):
+    @abstractmethod
+    def send(self, recipient, text):
+        pass
+
+class EmailSender(MessageSender):
+    def send(self, recipient, text):
+        return f"Gửi Email tới {recipient}: {text}"
+
+sender = EmailSender()
+print(sender.send("an@gmail.com", "Mã xác thực là 9999"))
+# KẾT QUẢ: Gửi Email tới an@gmail.com: Mã xác thực là 9999
+
+# Ví dụ 2.5: Thiết lập thiết kế Thành phần (Composition) để mô phỏng một cỗ máy tính
+class CPU:
+    def get_info(self): return "Core i7"
+class RAM:
+    def get_size(self): return "16GB"
+class Computer:
+    def __init__(self):
+        self.cpu = CPU()  # Thiết bị thành phần 1
+        self.ram = RAM()  # Thiết bị thành phần 2
+    def get_spec(self):
+        return f"PC cấu hình: CPU {self.cpu.get_info()} | RAM {self.ram.get_size()}"
+
+pc = Computer()
+print(pc.get_spec())
+# KẾT QUẢ: PC cấu hình: CPU Core i7 | RAM 16GB
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 8: INTRODUCTION TO NUMPY
+-----------------------------------------------------------------------------
+
+--- LESSON 1: WHAT IS NUMPY? ---
+
+# Ví dụ 1.1: Chứng minh tốc độ tính toán vượt trội của NumPy so với Python List
+import numpy as np
+import time
+size = 100000
+python_list = list(range(size))
+numpy_array = np.arange(size)
+
+# Tính thời gian chạy bằng Python List
+t_start = time.perf_counter()
+python_list = [x + 2 for x in python_list]
+t_end = time.perf_counter()
+t_python = t_end - t_start
+
+# Tính thời gian chạy bằng NumPy
+t_start = time.perf_counter()
+numpy_array = numpy_array + 2
+t_end = time.perf_counter()
+t_numpy = t_end - t_start
+
+print("NumPy chạy nhanh gấp ít nhất (lần):", int(t_python / t_numpy))
+# KẾT QUẢ: NumPy chạy nhanh gấp ít nhất (lần): 10 (Hoặc cao hơn tùy CPU)
+
+# Ví dụ 1.2: Tính điểm trung bình của toàn bộ lớp học có trọng số hệ số
+diem_thi = np.array([8.0, 7.5, 9.0])
+he_so = np.array([0.2, 0.3, 0.5])
+diem_trung_binh = np.sum(diem_thi * he_so)
+print(f"Điểm tổng kết: {diem_trung_binh:.2f}")
+# KẾT QUẢ: Điểm tổng kết: 8.35
+
+# Ví dụ 1.3: Mô phỏng lưu trữ thông tin bức ảnh xám 2x2 bằng ndarray
+anh_xam = np.array([[0, 255], [128, 64]], dtype=np.uint8)
+print("Số chiều bức ảnh:", anh_xam.ndim, "| Kiểu dữ liệu pixel:", anh_xam.dtype)
+# KẾT QUẢ: Số chiều bức ảnh: 2 | Kiểu dữ liệu pixel: uint8
+
+# Ví dụ 1.4: Lấy kích thước dung lượng bộ nhớ tổng cộng của mảng
+arr = np.arange(1000, dtype=np.int64)
+print("Dung lượng bộ nhớ mảng tốn (bytes):", arr.nbytes)
+# KẾT QUẢ: Dung lượng bộ nhớ mảng tốn (bytes): 8000 (1000 phần tử * 8 bytes)
+
+# Ví dụ 1.5: Ép kiểu mảng một cách chủ động bằng phương thức .astype()
+arr_float = np.array([1.9, 2.5, 3.1])
+arr_int = arr_float.astype(np.int32)
+print("Mảng sau khi ép kiểu nguyên:", arr_int.tolist())
+# KẾT QUẢ: Mảng sau khi ép kiểu nguyên: [1, 2, 3]
+
+
+--- LESSON 2: CREATING NUMPY ARRAYS ---
+
+# Ví dụ 2.1: Mô phỏng tạo ma trận ô cờ vua 8x8 toàn số 0 bằng np.zeros
+mat_tran_co = np.zeros((8, 8), dtype=np.int8)
+print("Số ô cờ:", mat_tran_co.size, "| Shape:", mat_tran_co.shape)
+# KẾT QUẢ: Số ô cờ: 64 | Shape: (8, 8)
+
+# Ví dụ 2.2: Tạo mảng chứa dải nhiệt độ đo liên tục trong ngày từ 30°C đến 40°C
+nhiet_do_do = np.linspace(30.0, 40.0, 5)
+print("Mẫu nhiệt độ đo được:", nhiet_do_do.tolist())
+# KẾT QUẢ: Mẫu nhiệt độ đo được: [30.0, 32.5, 35.0, 37.5, 40.0]
+
+# Ví dụ 2.3: Tạo mảng bậc cấp số cộng khoảng cách 10 đơn vị dùng np.arange()
+diem_so = np.arange(10, 101, 10)
+print("Bậc điểm số:", diem_so.tolist())
+# KẾT QUẢ: Bậc điểm số: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+# Ví dụ 2.4: Khởi tạo mảng ma trận vuông đơn vị đường chéo chính bằng np.eye()
+mat_tran_dv = np.eye(3)
+print("Đường chéo ma trận đơn vị:", mat_tran_dv.tolist())
+# KẾT QUẢ: Đường chéo ma trận đơn vị: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+
+# Ví dụ 2.5: Đọc các tham số mảng từ hàm tự định nghĩa np.fromfunction()
+# Tạo bảng cộng nhân số thứ tự dòng cột
+arr = np.fromfunction(lambda i, j: i + j, (2, 3), dtype=int)
+print(arr.tolist())
+# KẾT QUẢ: [[0, 1, 2], [1, 2, 3]]
+
+
+--- LESSON 3: ARRAY INDEXING, SLICING, AND MANIPULATION ---
+
+# Ví dụ 3.1: Truy cập và cắt mảng 2 chiều (Slicing 2D)
+import numpy as np
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr[0, 1])     # Hàng 0, cột 1
+print(arr[:, 1:3].tolist()) # Cột 1 và 2 của tất cả các hàng
+# KẾT QUẢ:
+# 2
+# [[2, 3], [5, 6]]
+
+# Ví dụ 3.2: Lọc dữ liệu logic (Boolean Indexing)
+arr = np.array([1, 4, 7, 9])
+print(arr[arr > 5])
+# KẾT QUẢ: [7 9]
+
+# Ví dụ 3.3: Thay đổi hình dạng mảng bằng reshape()
+arr = np.arange(6)
+arr_new = arr.reshape(2, 3)
+print(arr_new.tolist())
+# KẾT QUẢ: [[0, 1, 2], [3, 4, 5]]
+
+# Ví dụ 3.4: Chuyển vị ma trận bằng .T (Dòng thành cột, cột thành dòng)
+arr = np.array([[1, 2], [3, 4]])
+print(arr.T.tolist())
+# KẾT QUẢ: [[1, 3], [2, 4]]
+
+# Ví dụ 3.5: Cơ chế phân biệt Copy vs View
+arr = np.array([1, 2, 3])
+v = arr.view()
+c = arr.copy()
+arr[0] = 99
+print("View:", v[0], "Copy:", c[0])
+# KẾT QUẢ: View: 99 Copy: 1
+
+
+--- LESSON 4: NUMPY OPERATIONS AND FUNCTIONS ---
+
+# Ví dụ 4.1: Tính toán gom tụ (Aggregation) theo các chiều (axis)
+import numpy as np
+arr = np.array([[1, 2], [3, 4]])
+print(arr.sum(axis=0)) # Cộng theo cột
+print(arr.sum(axis=1)) # Cộng theo dòng
+# KẾT QUẢ:
+# [4 6]
+# [3 7]
+
+# Ví dụ 4.2: Cơ chế Broadcasting (Lan truyền tự khớp kích thước)
+arr = np.array([[1, 2], [3, 4]])
+col_add = np.array([10, 20])
+print((arr + col_add).tolist())
+# KẾT QUẢ: [[11, 22], [13, 24]]
+
+# Ví dụ 4.3: Xếp chồng mảng theo chiều dọc và ngang
+a = np.array([1, 2])
+b = np.array([3, 4])
+print(np.vstack((a, b)).tolist())  # Nối dòng dọc
+print(np.hstack((a, b)).tolist())  # Nối hàng ngang
+# KẾT QUẢ:
+# [[1, 2], [3, 4]]
+# [1, 2, 3, 4]
+
+# Ví dụ 4.4: Sinh mảng số nguyên ngẫu nhiên bằng np.random.randint()
+np.random.seed(42)  # Đóng băng hạt giống để có kết quả giống nhau
+arr = np.random.randint(1, 10, size=3)
+print(arr)
+# KẾT QUẢ: [7 4 8]
+
+# Ví dụ 4.5: Nhân ma trận (Matrix Multiplication) bằng ký hiệu @
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[2, 0], [1, 2]])
+print((a @ b).tolist())
+# KẾT QUẢ: [[4, 4], [10, 8]]
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 9: INTRODUCTION TO DATA MANIPULATION WITH PANDAS
+-----------------------------------------------------------------------------
+
+--- LESSON 1: INTRODUCTION TO PANDAS AND KEY DATA STRUCTURES ---
+
+# Ví dụ 1.1: Tạo đối tượng Series với chỉ mục tùy biến
+import pandas as pd
+s = pd.Series([10, 20, 30], index=["a", "b", "c"])
+print(s["b"])
+# KẾT QUẢ: 20
+
+# Ví dụ 1.2: Khởi tạo DataFrame từ Dictionary chứa List
+data = {"Name": ["An", "Bình"], "Age": [20, 21]}
+df = pd.DataFrame(data)
+print(df.shape)
+# KẾT QUẢ: (2, 2)
+
+# Ví dụ 1.3: Khởi tạo DataFrame từ List chứa các Dictionary
+data = [{"a": 1, "b": 2}, {"a": 5, "b": 10}]
+df = pd.DataFrame(data)
+print(df.loc[1, "b"])
+# KẾT QUẢ: 10
+
+# Ví dụ 1.4: Lấy nhãn chỉ mục cột của DataFrame
+df = pd.DataFrame({"X": [1], "Y": [2]})
+print(df.columns.tolist())
+# KẾT QUẢ: ['X', 'Y']
+
+# Ví dụ 1.5: Chuyển đổi DataFrame sang mảng NumPy bằng .values
+df = pd.DataFrame({"A": [1, 2]})
+print(type(df.values))
+# KẾT QUẢ: <class 'numpy.ndarray'>
+
+
+--- LESSON 2: DATA LOADING AND BASIC INSPECTION ---
+
+# Ví dụ 2.1: Tạo file CSV tạm thời và đọc vào DataFrame
+import pandas as pd
+temp_df = pd.DataFrame({"A": [1, 2], "B": [3, 4]})
+temp_df.to_csv("temp.csv", index=False)  # Lưu file
+df = pd.read_csv("temp.csv")             # Đọc file
+print(df.columns.tolist())
+# KẾT QUẢ: ['A', 'B']
+
+# Ví dụ 2.2: Xem n dòng đầu của DataFrame bằng head()
+print(df.head(1).shape[0])
+# KẾT QUẢ: 1
+
+# Ví dụ 2.3: Thống kê mô tả số học bằng describe()
+desc = df.describe()
+print("mean" in desc.index)
+# KẾT QUẢ: True
+
+# Ví dụ 2.4: Xem kích thước (số dòng, số cột) của DataFrame
+print(df.shape)
+# KẾT QUẢ: (2, 2)
+
+# Ví dụ 2.5: Xem thông tin phân bổ ô trống bằng hàm .isnull() kết hợp sum()
+print(df.isnull().sum().sum())
+# KẾT QUẢ: 0
+
+
+--- LESSON 3: DATA CLEANING ---
+
+# Ví dụ 3.1: Nhận diện giá trị trống NaN trong bảng
+import pandas as pd
+import numpy as np
+df = pd.DataFrame({"A": [1, np.nan, 3]})
+print(df.isnull().tolist())
+# KẾT QUẢ: [[False], [True], [False]]
+
+# Ví dụ 3.2: Loại bỏ dòng chứa dữ liệu trống bằng dropna()
+df = pd.DataFrame({"A": [1, np.nan, 3]})
+df_clean = df.dropna()
+print(df_clean.values.flatten().tolist())
+# KẾT QUẢ: [1.0, 3.0]
+
+# Ví dụ 3.3: Điền giá trị thay thế ô trống bằng fillna()
+df = pd.DataFrame({"A": [1, np.nan, 3]})
+df_filled = df.fillna(0)
+print(df_filled.values.flatten().tolist())
+# KẾT QUẢ: [1.0, 0.0, 3.0]
+
+# Ví dụ 3.4: Phát hiện dòng trùng lặp bằng duplicated()
+df = pd.DataFrame({"A": [1, 2, 2]})
+print(df.duplicated().tolist())
+# KẾT QUẢ: [False, False, True]
+
+# Ví dụ 3.5: Xóa bỏ các dòng trùng lặp bằng drop_duplicates()
+df = pd.DataFrame({"A": [1, 2, 2]})
+df_unique = df.drop_duplicates()
+print(df_unique.values.flatten().tolist())
+# KẾT QUẢ: [1, 2]
+
+
+--- LESSON 4: DATA SELECTION AND FILTERING ---
+
+# Ví dụ 4.1: Chọn một hoặc nhiều cột
+import pandas as pd
+df = pd.DataFrame({"A": [1, 2], "B": [3, 4]})
+print(type(df["A"]))
+print(type(df[["A", "B"]]))
+# KẾT QUẢ:
+# <class 'pandas.core.series.Series'>
+# <class 'pandas.core.frame.DataFrame'>
+
+# Ví dụ 4.2: Truy xuất dòng/cột theo nhãn bằng .loc
+df = pd.DataFrame({"Age": [20, 30]}, index=["An", "Bình"])
+print(df.loc["Bình", "Age"])
+# KẾT QUẢ: 30
+
+# Ví dụ 4.3: Truy xuất dòng/cột theo vị trí chỉ mục số bằng .iloc
+df = pd.DataFrame({"Age": [20, 30]}, index=["An", "Bình"])
+print(df.iloc[1, 0])
+# KẾT QUẢ: 30
+
+# Ví dụ 4.4: Lọc dữ liệu logic đơn giản (Boolean Indexing)
+df = pd.DataFrame({"Tuoi": [15, 22, 18]})
+df_loc = df[df["Tuoi"] >= 18]
+print(df_loc.values.flatten().tolist())
+# KẾT QUẢ: [22, 18]
+
+# Ví dụ 4.5: Lọc dữ liệu kết hợp nhiều điều kiện logic bằng toán tử '&'
+df = pd.DataFrame({"Tuoi": [15, 22, 18], "Nganh": ["IT", "IT", "KTe"]})
+df_loc = df[(df["Tuoi"] >= 18) & (df["Nganh"] == "IT")]
+print(df_loc.values.flatten().tolist())
+# KẾT QUẢ: [22, 'IT']
+
+
+--- LESSON 5: GROUP OPERATIONS AND MERGING DATAFRAMES ---
+
+# Ví dụ 5.1: Gom nhóm dữ liệu groupby() và tính trung bình mean()
+import pandas as pd
+df = pd.DataFrame({"Nganh": ["IT", "IT", "KT"], "Luong": [10, 20, 15]})
+print(df.groupby("Nganh")["Luong"].mean().to_dict())
+# KẾT QUẢ: {'IT': 15.0, 'KT': 15.0}
+
+# Ví dụ 5.2: Gom nhóm chạy nhiều phép toán thống kê cùng lúc bằng .agg()
+df = pd.DataFrame({"Nganh": ["IT", "IT", "KT"], "Luong": [10, 20, 15]})
+print(df.groupby("Nganh")["Luong"].agg(["sum"]).to_dict())
+# KẾT QUẢ: {'sum': {'IT': 30, 'KT': 15}}
+
+# Ví dụ 5.3: Ghép 2 DataFrame bằng Inner Join (Chỉ lấy phần khóa chung)
+df1 = pd.DataFrame({"ID": [1, 2], "Ten": ["An", "Bình"]})
+df2 = pd.DataFrame({"ID": [2, 3], "Luong": [10, 20]})
+df_merged = pd.merge(df1, df2, on="ID", how="inner")
+print(df_merged.to_dict(orient="records"))
+# KẾT QUẢ: [{'ID': 2, 'Ten': 'Bình', 'Luong': 10}]
+
+# Ví dụ 5.4: Ghép 2 DataFrame bằng Left Join (Lấy toàn bộ bảng bên trái)
+df1 = pd.DataFrame({"ID": [1, 2], "Ten": ["An", "Bình"]})
+df2 = pd.DataFrame({"ID": [2, 3], "Luong": [10, 20]})
+df_merged = pd.merge(df1, df2, on="ID", how="left")
+print(df_merged.shape)
+# KẾT QUẢ: (2, 3)
+
+# Ví dụ 5.5: Nối các DataFrame theo chiều dòng bằng pd.concat()
+df1 = pd.DataFrame({"A": [1]})
+df2 = pd.DataFrame({"A": [2]})
+df_concat = pd.concat([df1, df2], axis=0)
+print(df_concat.values.flatten().tolist())
+# KẾT QUẢ: [1, 2]
+
+
+-----------------------------------------------------------------------------
+📚 MODULE 10: FILE IO, ADVANCED ERROR HANDLING & VERSION CONTROL
+-----------------------------------------------------------------------------
+
+--- LESSON 1: FILE I/O (INPUT/OUTPUT) ---
+
+# Ví dụ 1.1: Đọc tệp tin cấu hình dạng khóa=giá trị và nạp vào Dictionary
+with open("sys_config.txt", "w", encoding="utf-8") as f:
+    f.write("PORT=8080\nDB_HOST=localhost\nDB_PASS=123456")
+
+config_dict = {}
+with open("sys_config.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        line_clean = line.strip()
+        if "=" in line_clean:
+            key, val = line_clean.split("=")
+            config_dict[key] = val
+print("Cấu hình cổng đọc được:", config_dict.get("PORT"))
+# KẾT QUẢ: Cấu hình cổng đọc được: 8080
+
+# Ví dụ 1.2: Ghi nhật ký hệ thống ghi đè và ghi nối tiếp kèm dấu thời gian
+import datetime
+# Ghi đè log khởi tạo hệ thống
+with open("app_log.txt", "w", encoding="utf-8") as f:
+    f.write(f"[{datetime.date.today()}] - SYSTEM START\n")
+# Ghi nối tiếp sự kiện người dùng đăng nhập
+with open("app_log.txt", "a", encoding="utf-8") as f:
+    f.write(f"[{datetime.date.today()}] - USER 'admin' LOGGED IN\n")
+
+with open("app_log.txt", "r", encoding="utf-8") as f:
+    logs = f.readlines()
+print("Số dòng log hiện có:", len(logs))
+# KẾT QUẢ: Số dòng log hiện có: 2
+
+# Ví dụ 1.3: Sao chép nội dung tệp tin văn bản sang một tệp mới theo từng dòng
+with open("app_log.txt", "r", encoding="utf-8") as file_goc:
+    with open("app_log_backup.txt", "w", encoding="utf-8") as file_back:
+        for line in file_goc:
+            file_back.write("[BACKUP] " + line)
+
+with open("app_log_backup.txt", "r", encoding="utf-8") as f:
+    first_line = f.readline().strip()
+print(first_line.split(" - ")[-1])
+# KẾT QUẢ: SYSTEM START
+
+# Ví dụ 1.4: Đọc file dữ liệu điểm số và tính điểm trung bình của cả lớp
+with open("diem_so.txt", "w", encoding="utf-8") as f:
+    f.write("8.5\n9.0\n7.0\n6.5\n9.0")
+
+sum_diem = 0
+count = 0
+with open("diem_so.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        line_val = line.strip()
+        if line_val:
+            sum_diem += float(line_val)
+            count += 1
+print(f"Điểm lớp trung bình: {sum_diem / count:.2f}")
+# KẾT QUẢ: Điểm lớp trung bình: 8.00
+
+# Ví dụ 1.5: Xử lý an toàn kiểm tra tệp tin có tồn tại trước khi mở tránh lỗi crash
+import os
+target_file = "danh_sach_don_hang.txt"
+if os.path.exists(target_file):
+    with open(target_file, "r") as f:
+        print(f.read())
+else:
+    # Nếu file chưa tồn tại, tự động tạo mới chứa tiêu đề
+    with open(target_file, "w") as f:
+        f.write("=== DANH SÁCH ĐƠN HÀNG ===\n")
+    print("Đã tạo file mới do chưa tồn tại!")
+# KẾT QUẢ: Đã tạo file mới do chưa tồn tại!
+
+
+--- LESSON 2: ADVANCED ERROR HANDLING ---
+
+# Ví dụ 2.1: Hàm chia tiền hóa đơn nhóm an toàn kiểm soát chia cho 0 và kiểu nhập vào
+def chia_tien(tong_bill, so_nguoi):
+    try:
+        bill = float(tong_bill)
+        nguoi = int(so_nguoi)
+        res = bill / nguoi
+        return f"Mỗi người trả: ${res:.2f}"
+    except ZeroDivisionError:
+        return "Lỗi: Số người không thể là 0!"
+    except ValueError:
+        return "Lỗi: Đầu vào phải là số hợp lệ!"
+
+print(chia_tien(150, 0))
+print(chia_tien("Trăm rưỡi", 3))
+# KẾT QUẢ:
+# Lỗi: Số người không thể là 0!
+# Lỗi: Đầu vào phải là số hợp lệ!
+
+# Ví dụ 2.2: Bắt lỗi tệp tin không tồn tại và xử lý chuyển hướng nạp file cấu hình dự phòng
+def nap_cau_hinh():
+    try:
+        with open("config_local.txt", "r") as f:
+            return f.read()
+    except FileNotFoundError:
+        # Tự động nạp file cấu hình dự phòng
+        with open("config_default.txt", "w") as f:
+            f.write("DEFAULT_CONFIG=TRUE")
+        return "Đã nạp file cấu hình mặc định!"
+
+print(nap_cau_hinh())
+# KẾT QUẢ: Đã nạp file cấu hình mặc định!
+
+# Ví dụ 2.3: Bắt lỗi chỉ mục List kết hợp khối else để tiếp tục xử lý
+danh_sach_id = ["NV01", "NV02"]
+chi_so = 1
+try:
+    nhan_su = danh_sach_id[chi_so]
+except IndexError:
+    print(f"Lỗi: Không tìm thấy nhân sự tại chỉ số {chi_so}!")
+else:
+    # Khối lệnh này chạy khi try chạy thành công không lỗi
+    print(f"Bắt đầu xử lý tính lương cho: {nhan_su}")
+# KẾT QUẢ: Bắt đầu xử lý tính lương cho: NV02
+
+# Ví dụ 2.4: Sử dụng khối finally để đảm bảo đóng kết nối kết nối an toàn trong mọi trường hợp
+data_resource = ["Dữ liệu 1", "Dữ liệu 2"]
+def doc_tai_nguyen(chi_so):
+    try:
+        print("Đang mở kết nối tài nguyên...")
+        val = data_resource[chi_so]
+        return f"Đã đọc: {val}"
+    except IndexError:
+        return "Lỗi chỉ mục truy xuất!"
+    finally:
+        # Khối này luôn được chạy kể cả khi xảy ra lỗi hay return thành công
+        print("Đóng kết nối tài nguyên an toàn!")
+
+print(doc_tai_nguyen(5))
+# KẾT QUẢ:
+# Đang mở kết nối tài nguyên...
+# Đóng kết nối tài nguyên an toàn!
+# Lỗi chỉ mục truy xuất!
+
+# Ví dụ 2.5: Thiết lập lớp ngoại lệ tùy biến kiểm tra số dư rút tiền tài khoản
+class RutTienQuaHanMucError(Exception):
+    \"\"\"Lỗi phát sinh khi rút vượt hạn mức cho phép ngày ($1000)\"\"\"
+    pass
+
+def rut_tien(amount):
+    try:
+        if amount > 1000:
+            raise RutTienQuaHanMucError("Không thể rút quá $1000 một ngày!")
+        return f"Rút thành công: ${amount}"
+    except RutTienQuaHanMucError as e:
+        return f"Giao dịch thất bại: {e}"
+
+print(rut_tien(1500))
+# KẾT QUẢ: Giao dịch thất bại: Không thể rút quá $1000 một ngày!
+
+
+--- LESSON 3: VERSION CONTROL ---
+
+# Ví dụ 3.1: Hàm kiểm tra xem thư mục hiện tại có đang được quản lý bởi Git hay không
+import subprocess
+def kiem_tra_git_repo():
+    try:
+        # Chạy lệnh kiểm tra thư mục gốc của git
+        res = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+        return "Thư mục đang được quản lý bởi Git!"
+    except subprocess.CalledProcessError:
+        return "Thư mục hiện tại chưa được khởi tạo Git!"
+print(kiem_tra_git_repo())
+# KẾT QUẢ: Thư mục đang được quản lý bởi Git! (hoặc Chưa khởi tạo Git!)
+
+# Ví dụ 3.2: Tự động hóa quá trình staging và commit thay đổi tập tin log qua Python
+import subprocess
+def tu_dong_commit(file_path, message):
+    try:
+        # Đưa file vào staging area
+        subprocess.run(["git", "add", file_path], check=True)
+        # Thực hiện commit
+        subprocess.run(["git", "commit", "-m", message], check=True)
+        return "Đã stage và commit thay đổi thành công!"
+    except subprocess.CalledProcessError as e:
+        return f"Không thể thực hiện commit: {e}"
+# Chạy thử với tệp tin temp.csv vừa tạo ở các bài trước
+print(tu_dong_commit("temp.csv", "Auto-commit data file"))
+# KẾT QUẢ: Đã stage và commit thay đổi thành công! (hoặc thông báo lỗi nếu file chưa có thay đổi)
+
+# Ví dụ 3.3: Lấy danh sách 3 commit gần nhất dưới dạng danh sách rút gọn
+import subprocess
+def lay_lich_su_commit(so_luong=3):
+    try:
+        log_out = subprocess.check_output(["git", "log", f"-n", str(so_luong), "--oneline"]).decode("utf-8")
+        return log_out.strip().split("\n")
+    except Exception:
+        return ["Không thể đọc lịch sử commit hoặc chưa có commit nào!"]
+print("Lịch sử commit gần đây:", lay_lich_su_commit(1))
+# KẾT QUẢ: Lịch sử commit gần đây: ['...']
+
+# Ví dụ 3.4: Tìm kiếm các nhánh đang có chứa từ khóa 'feature' hoặc 'dev'
+import subprocess
+def tim_nhanh_theo_tu_khoa(tu_khoa):
+    try:
+        branches = subprocess.check_output(["git", "branch"]).decode("utf-8")
+        branch_list = [b.replace("*", "").strip() for b in branches.split("\n") if b.strip()]
+        match_branches = [b for b in branch_list if tu_khoa in b]
+        return f"Nhánh khớp với '{tu_khoa}': {match_branches}"
+    except Exception:
+        return "Chưa cấu hình nhánh nào!"
+print(tim_nhanh_theo_tu_khoa("main"))
+# KẾT QUẢ: Nhánh khớp với 'main': ['main']
+
+# Ví dụ 3.5: Lấy thông tin URL của GitHub repository đang liên kết (remote URL)
+import subprocess
+def lay_remote_url():
+    try:
+        url = subprocess.check_output(["git", "config", "--get", "remote.origin.url"]).decode("utf-8")
+        return f"URL liên kết: {url.strip()}"
+    except Exception:
+        return "Chưa liên kết kho lưu trữ trực tuyến!"
+print(lay_remote_url())
+# KẾT QUẢ: URL liên kết: ... (hoặc thông báo chưa liên kết remote)

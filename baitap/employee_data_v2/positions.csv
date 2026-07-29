@@ -1,0 +1,6 @@
+pos_id,pos_code,pos_name,salary,ngay_cong_chuan
+1,POS001,Director,50000000,26
+2,POS002,Manager,30000000,26
+3,POS003,Staff,15000000,26
+4,POS004,Cleaner,8000000,26
+5,POS005,Makeup,12000000,26

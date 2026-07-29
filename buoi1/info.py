@@ -1,0 +1,10 @@
+student_name  = input("Enter your name: ")
+student_age   = input("Enter your age: ")
+is_enrolled   = input("Are you enrolled? (yes/no): ")
+gpa = input("Enter your GPA: ")
+
+print("\nStudent Information:")
+print("Name:", student_name)
+print("Age:", student_age)
+print("Enrolled:", is_enrolled) 
+print("GPA:", gpa)

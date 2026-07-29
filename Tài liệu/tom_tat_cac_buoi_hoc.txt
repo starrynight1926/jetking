@@ -1,0 +1,496 @@
+TÓM TẮT CHI TIẾT NỘI DUNG VÀ CÚ PHÁP CƠ BẢN CỦA CÁC BUỔI HỌC (PYTHON JETKING)
+=============================================================================
+
+Tài liệu này tổng hợp chi tiết các khái niệm cốt lõi, cú pháp thực hành, ví dụ mã lệnh cụ thể cho từng buổi học (Lesson) của 10 Module trong chương trình.
+
+---
+
+📚 MODULE 1: NHẬP MÔN PYTHON & CÁC KHÁI NIỆM CỐT LÕI
+===================================================
+
+• Lesson 1: Giới thiệu về Python
+  - Khái niệm: Python là ngôn ngữ lập trình cấp cao, thông dịch (Interpreted - chạy từng dòng lệnh), định kiểu động (Dynamically Typed - không cần khai báo kiểu biến).
+  - Ưu điểm: Cú pháp sạch sẽ, dễ học, thư viện chuẩn cực kỳ phong phú, cộng đồng lớn.
+  - Hạn chế: Tốc độ thực thi chậm hơn các ngôn ngữ biên dịch (C++, Java), khó phát triển app di động, hạn chế đa luồng do cơ chế GIL (Global Interpreter Lock).
+  - Ứng dụng: Phát triển Web (Django, Flask), Khoa học dữ liệu & Học máy (Pandas, NumPy, TensorFlow), Tự động hóa (Scripting), Bảo mật.
+
+• Lesson 2: Thiết lập môi trường học tập
+  - Anaconda: Bộ phân phối mã nguồn mở của Python chứa sẵn các thư viện khoa học dữ liệu và công cụ quản lý thư viện/môi trường conda.
+  - Jupyter Notebook: Môi trường lập trình tương tác dạng khối (cells), cho phép chạy mã dòng lệnh trực quan kèm ghi chú văn bản (Markdown) và biểu đồ hiển thị trực tiếp.
+  - Môi trường phát triển: Phân biệt Text Editor (nhẹ, nhanh như VS Code, Sublime Text) và IDE (đầy đủ tính năng gỡ lỗi, kiểm thử, quản lý dự án chuyên sâu như PyCharm).
+
+• Lesson 3: Cú pháp cơ bản, Biến & Kiểu dữ liệu
+  - Thụt lề (Indentation): Sử dụng thụt lề (thường là 4 dấu cách) để xác định khối mã nguồn thay thế cho việc dùng cặp ngoặc nhọn `{}` như C++/Java.
+  - Chú thích (Comments):
+    * Một dòng: Bắt đầu bằng dấu `#`
+    * Nhiều dòng/Docstring: Bao quanh bởi cặp 3 dấu nháy đơn `'''` hoặc 3 dấu nháy kép `"""`.
+  - Biến & Từ khóa (Variables & Keywords):
+    * Khởi tạo biến trực tiếp không cần khai báo kiểu: `x = 10`
+    * Dynamic Typing: Biến có thể đổi kiểu dữ liệu động, ví dụ `x = 10` sau đó `x = "Hello"`.
+    * Quy tắc đặt tên biến: Chỉ gồm chữ, số và dấu gạch dưới `_`; không bắt đầu bằng số; phân biệt hoa-thường; không trùng từ khóa hệ thống (`if`, `for`, `class`...).
+
+• Lesson 4: Nhập xuất dữ liệu & Chạy chương trình
+  - Nhận đầu vào: Hàm `input("Thông báo: ")` luôn trả về dữ liệu dạng Chuỗi (String). Để dùng làm số, bắt buộc phải ép kiểu:
+    * Ví dụ: `tuoi = int(input("Nhập tuổi: "))`
+  - Xuất dữ liệu: Hàm `print(value1, value2, sep=", ", end="\n")`
+    * `sep`: Ký tự ngăn cách giữa các giá trị (mặc định là khoảng trắng).
+    * `end`: Ký tự kết thúc dòng (mặc định là xuống dòng `\n`).
+  - Chạy chương trình:
+    * Interactive Mode: Giao diện dòng lệnh tương tác trực tiếp (`>>>`), gõ lệnh nào chạy lệnh đó ngay lập tức (phù hợp test nhanh).
+    * Script Mode: Viết mã nguồn vào file có đuôi `.py`, thực thi toàn bộ file bằng dòng lệnh: `python ten_file.py`.
+
+---
+
+📚 MODULE 2: CÁC KIỂU DỮ LIỆU & PHÉP TOÁN CƠ BẢN
+==============================================
+
+• Lesson 1: Phân loại kiểu dữ liệu
+  - Phân biệt khả năng thay đổi trong bộ nhớ:
+    * Kiểu thay đổi được (Mutable): Giá trị có thể chỉnh sửa trực tiếp tại vùng nhớ gốc. Gồm: `list`, `set`, `dict`.
+    * Kiểu không thay đổi được (Immutable): Khi chỉnh sửa sẽ tạo ra một vùng nhớ mới chứa giá trị mới. Gồm: `int`, `float`, `bool`, `str`, `tuple`.
+
+• Lesson 2: Kiểu dữ liệu số (Numeric)
+  - Số nguyên (`int`): `x = 5`, `y = -10`
+  - Số thực (`float`): `pi = 3.14`
+  - Logic (`bool`): Chỉ nhận `True` hoặc `False`.
+  - Phép toán số học:
+    * `+` (Cộng), `-` (Trừ), `*` (Nhân), `/` (Chia số thực, ví dụ `5 / 2 -> 2.5`)
+    * `//` (Chia lấy phần nguyên, ví dụ `5 // 2 -> 2`)
+    * `%` (Chia lấy số dư, ví dụ `5 % 2 -> 1`)
+    * `**` (Lũy thừa, ví dụ `2 ** 3 -> 8`)
+
+• Lesson 3: Kiểu chuỗi ký tự (String)
+  - Khởi tạo: Dùng nháy đơn `'hello'` hoặc nháy kép `"hello"`.
+  - Chỉ mục (Indexing): Truy cập ký tự tại vị trí cụ thể (vị trí đầu từ `0`, vị trí cuối từ `-1`).
+    * Ví dụ: `s = "Python"` -> `s[0]` là `"P"`, `s[-1]` là `"n"`.
+  - Cắt chuỗi (Slicing): Cú pháp `s[start:stop:step]` (lấy từ chỉ số `start` đến sát chỉ số `stop`).
+    * Ví dụ: `s = "Python"` -> `s[0:3]` trả về `"Pyt"`.
+  - Phép toán chuỗi:
+    * Nối chuỗi: `"Hello" + " " + "World"` -> `"Hello World"`
+    * Lặp chuỗi: `"A" * 3` -> `"AAA"`
+  - f-string (Định dạng chuỗi nhanh): Đặt chữ `f` trước dấu nháy, biến đặt trong ngoặc nhọn `{}`.
+    * Ví dụ: `ten = "An"; print(f"Chào {ten}")`
+  - Phương thức chuỗi phổ biến:
+    * `.upper()` (In hoa), `.lower()` (In thường).
+    * `.strip()` (Xóa khoảng trắng thừa hai đầu).
+    * `.split(kí_tự)` (Tách chuỗi thành một List, ví dụ `"a,b,c".split(",") -> ['a', 'b', 'c']`).
+
+• Lesson 4: Chuyển đổi kiểu dữ liệu (Ép kiểu)
+  - Tự động (Implicit): Python tự chuyển đổi để tránh mất dữ liệu (ví dụ: `5 + 2.0 -> 7.0` (tự ép int thành float)).
+  - Chủ động (Explicit): Lập trình viên ép kiểu bằng hàm dựng.
+    * `int("10")` -> Số nguyên `10`
+    * `float(5)` -> Số thực `5.0`
+    * `str(123)` -> Chuỗi `"123"`
+    * `bool(1)` -> `True`; `bool(0)` -> `False` (Các giá trị trống/rỗng như `0`, `""`, `[]`, `None` khi ép sang bool đều trả về `False`).
+
+---
+
+📚 MODULE 3: TOÁN TỬ, BIỂU THỨC & CƠ BẢN VỀ LỖI
+===============================================
+
+• Lesson 1 & 2: Các nhóm toán tử chính
+  - Toán tử số học: `+`, `-`, `*`, `/`, `//`, `%`, `**`
+  - Toán tử so sánh (Trả về kiểu bool): `==` (Bằng), `!=` (Khác), `>`, `<`, `>=`, `<=`
+  - Toán tử gán: `=` (Gán trực tiếp), `+=` (Ví dụ `x += 5` tương đương `x = x + 5`), `-=`, `*=`, `/=`, `//=`
+  - Toán tử logic:
+    * `and`: Trả về `True` nếu TẤT CẢ các vế đều đúng.
+    * `or`: Trả về `True` nếu CÓ ÍT NHẤT một vế đúng.
+    * `not`: Đảo ngược trạng thái logic (`not True -> False`).
+  - Toán tử định danh (Identity): So sánh vị trí bộ nhớ (ID của vùng nhớ).
+    * `is`: Trả về `True` nếu hai biến cùng trỏ tới một vùng nhớ duy nhất.
+    * `is not`: Trược lại của `is`.
+  - Toán tử thành viên (Membership): Kiểm tra sự tồn tại của phần tử trong chuỗi/danh sách.
+    * `in`: Trả về `True` nếu tìm thấy phần tử trong tập hợp.
+    * `not in`: Ngược lại của `in`.
+  - Toán tử Bitwise (Thao tác bit nhị phân): `&` (AND), `|` (OR), `^` (XOR), `~` (NOT), `<<` (Dịch trái), `>>` (Dịch phải).
+
+• Lesson 3: Biểu thức và Độ ưu tiên toán tử
+  - Quy tắc ưu tiên từ cao xuống thấp:
+    1. Cặp ngoặc đơn `()`
+    2. Lũy thừa `**`
+    3. Nhân/chia/chia dư `*`, `/`, `//`, `%`
+    4. Cộng/trừ `+`, `-`
+    5. So sánh, định danh, thành viên
+    6. Logic (`not` -> `and` -> `or`)
+  - Tính kết hợp (Associativity): Nếu các toán tử có cùng mức ưu tiên, biểu thức sẽ tính từ trái qua phải (riêng lũy thừa `**` tính từ phải qua trái).
+
+• Lesson 4: Các loại lỗi trong lập trình
+  - Lỗi cú pháp (Syntax Error): Lỗi vi phạm ngữ pháp của Python (ví dụ: thiếu dấu `:` sau lệnh `if`, quên đóng ngoặc). Chương trình sẽ không chạy được.
+  - Lỗi lúc chạy (Runtime Error / Exception): Cú pháp viết đúng, nhưng xảy ra lỗi khi đang chạy dữ liệu thực tế (ví dụ: chia cho số không `ZeroDivisionError`, truy cập phần tử ngoài phạm vi list `IndexError`, gọi tên biến chưa định nghĩa `NameError`).
+  - Lỗi logic (Logical Error): Chương trình chạy hoàn toàn bình thường, không thông báo lỗi nhưng kết quả đầu ra bị sai (do sai thuật toán).
+
+---
+
+📚 MODULE 4: CẤU TRÚC ĐIỀU KHIỂN & VÒNG LẶP
+===========================================
+
+• Lesson 1: Câu lệnh điều kiện (Rẽ nhánh)
+  - Khối lệnh bắt buộc thụt lề thụt vào dòng.
+  - Cú pháp chuẩn:
+    ```python
+    x = 15
+    if x > 18:
+        print("Người lớn")
+    elif x >= 13:
+        print("Thiếu niên")
+    else:
+        print("Trẻ em")
+    ```
+
+• Lesson 2: Cấu trúc vòng lặp
+  - Vòng lặp `while`: Chạy liên tục khi điều kiện còn đúng (`True`).
+    ```python
+    i = 1
+    while i <= 3:
+        print(i)
+        i += 1
+    ```
+  - Vòng lặp `for`: Duyệt qua các phần tử của một chuỗi/tập hợp tuần tự.
+    ```python
+    fruits = ["Táo", "Cam", "Lê"]
+    for fruit in fruits:
+        print(fruit)
+    ```
+  - Hàm `range(start, stop, step)`: Sinh ra một chuỗi số nguyên từ `start` đến sát `stop` với bước nhảy `step`.
+    * `range(5)` -> Sinh ra: 0, 1, 2, 3, 4
+    * `range(1, 6, 2)` -> Sinh ra: 1, 3, 5
+
+• Lesson 3: Các câu lệnh kiểm soát vòng lặp
+  - `break`: Dừng vòng lặp ngay lập tức và nhảy ra khỏi vòng lặp.
+  - `continue`: Bỏ qua các dòng lệnh phía dưới của vòng lặp trong lượt hiện tại, nhảy ngay đến lượt lặp tiếp theo.
+  - `pass`: Lệnh giữ chỗ trống, không thực hiện hành động nào (dùng để tránh lỗi cú pháp khi chưa viết nội dung mã).
+  - Vòng lặp kết hợp `else`: Khối lệnh `else` chỉ chạy khi vòng lặp chạy hết chu kỳ bình thường (không bị ngắt giữa chừng bởi lệnh `break`).
+    ```python
+    for i in range(3):
+        if i == 5:
+            break
+    else:
+        print("Vòng lặp hoàn thành mà không gặp break!")
+    ```
+
+---
+
+📚 MODULE 5: CÁC CẤU TRÚC DỮ LIỆU CỐT LÕI
+=========================================
+
+• Lesson 1: Khái niệm cấu trúc dữ liệu
+  - Là cách thức tổ chức, quản lý và lưu trữ dữ liệu trong bộ nhớ của máy tính nhằm truy cập và sửa đổi dữ liệu một cách hiệu quả nhất.
+
+• Lesson 2: List (Danh sách)
+  - Đặc điểm: Dùng cặp ngoặc vuông `[ ]`. Có thứ tự, có thể thay đổi được (Mutable), chứa phần tử trùng lặp, chứa được nhiều kiểu dữ liệu khác nhau.
+  - Cú pháp cơ bản:
+    * Tạo: `my_list = [1, "Hai", 3.0]`
+    * Truy cập / Thay đổi: `my_list[0] = 10`
+    * Thêm phần tử:
+      + `my_list.append(5)`: Thêm số 5 vào cuối danh sách.
+      + `my_list.insert(1, "Mới")`: Chèn chữ "Mới" vào vị trí số 1.
+    * Xóa phần tử:
+      + `my_list.remove("Hai")`: Xóa phần tử đầu tiên có giá trị là "Hai".
+      + `my_list.pop(0)`: Xóa phần tử tại vị trí chỉ mục số 0 và trả về giá trị của nó.
+      + `my_list.clear()`: Xóa sạch toàn bộ phần tử trong danh sách.
+
+• Lesson 3: Tuple (Bộ dữ liệu)
+  - Đặc điểm: Dùng cặp ngoặc tròn `( )`. Có thứ tự, chứa phần tử trùng lặp, nhưng KHÔNG thể thay đổi giá trị (Immutable - không thêm/sửa/xóa được phần tử sau khi tạo).
+  - Đóng gói (Tuple Packing): Gộp nhiều giá trị vào một Tuple đơn giản.
+    * Ví dụ: `my_tuple = 1, 2, "Ba"` (Tự động hiểu là Tuple dù không có ngoặc).
+  - Mở gói (Tuple Unpacking): Phân tách các phần tử của Tuple ra các biến tương ứng.
+    * Ví dụ:
+      ```python
+      data = ("An", 25)
+      ten, tuoi = data  # ten = "An", tuoi = 25
+      ```
+  - Mở gói gom nhóm với `*`: Dùng dấu `*` để gom các phần tử thừa thành một List.
+    * Ví dụ:
+      ```python
+      diem = (10, 9, 8, 7)
+      dau, *con_lai = diem  # dau = 10, con_lai = [9, 8, 7]
+      ```
+
+• Lesson 4: Set (Tập hợp)
+  - Đặc điểm: Dùng cặp ngoặc nhọn `{ }`. Không có thứ tự (không dùng chỉ số index để truy cập), phần tử là duy nhất (không chứa trùng lặp).
+  - Khởi tạo set rỗng bắt buộc dùng: `my_set = set()` (nếu viết `{}` Python sẽ hiểu là Dictionary rỗng).
+  - Thao tác: `my_set.add(10)` (thêm), `my_set.remove(10)` (xóa, báo lỗi nếu không có), `my_set.discard(10)` (xóa, không báo lỗi nếu không có).
+  - Các phép toán tập hợp:
+    ```python
+    A = {1, 2, 3}
+    B = {3, 4, 5}
+    ```
+    * Phép Hợp (Union - lấy tất cả): `A | B` hoặc `A.union(B)` -> `{1, 2, 3, 4, 5}`
+    * Phép Giao (Intersection - lấy phần chung): `A & B` hoặc `A.intersection(B)` -> `{3}`
+    * Phép Hiệu (Difference - lấy phần có ở A nhưng không có ở B): `A - B` hoặc `A.difference(B)` -> `{1, 2}`
+
+• Lesson 5: Dictionary (Từ điển)
+  - Đặc điểm: Lưu trữ dưới dạng cặp Khóa:Giá trị `{Key: Value}`. Key phải là duy nhất và là kiểu Immutable (ví dụ: chuỗi, số, tuple). Tìm kiếm theo Key cực nhanh.
+  - Cú pháp cơ bản:
+    * Tạo: `my_dict = {"ten": "Bình", "tuoi": 22}`
+    * Truy cập: `my_dict["ten"]` hoặc an toàn hơn bằng `my_dict.get("dia_chi", "Không tìm thấy")`.
+    * Thêm / Cập nhật: `my_dict["tuoi"] = 23` hoặc `my_dict["email"] = "binh@gmail.com"`
+    * Xóa phần tử:
+      + `del my_dict["ten"]`: Xóa cặp có khóa là "ten".
+      + `my_dict.pop("tuoi")`: Xóa khóa "tuoi" và trả về giá trị 23.
+    * Duyệt Dictionary:
+      + Duyệt Key: `for k in my_dict.keys():`
+      + Duyệt Value: `for v in my_dict.values():`
+      + Duyệt cả hai: `for k, v in my_dict.items():`
+
+---
+
+📚 MODULE 6: HÀM (FUNCTION) TRONG PYTHON
+=========================================
+
+• Lesson 1: Định nghĩa và gọi hàm
+  - Khái niệm: Hàm là một khối mã lệnh độc lập được thiết kế để thực hiện một công việc cụ thể, giúp tái sử dụng mã lệnh.
+  - Cú pháp:
+    ```python
+    def chao_hoi(ten):
+        return f"Xin chào {ten}!"
+    
+    msg = chao_hoi("Vy")  # Gọi hàm
+    ```
+
+• Lesson 2: Tham số và Đối số
+  - Đối số theo vị trí (Positional): Truyền theo đúng thứ tự khai báo.
+  - Đối số theo từ khóa (Keyword): Truyền kèm tên tham số, không cần đúng thứ tự.
+    * Ví dụ: `chao_hoi(ten="Vy")`
+  - Tham số mặc định (Default Parameters): Giá trị gán sẵn cho tham số khi định nghĩa hàm.
+    * Ví dụ: `def tinh_luong(luong, thuong=500):`
+    * CẢNH BÁO: Tránh dùng kiểu dữ liệu thay đổi được (Mutable như List rỗng `[]`) làm giá trị mặc định, vì giá trị này sẽ bị tích lũy qua các lần gọi hàm khác nhau.
+    * Cách khắc phục đúng: Sử dụng mặc định là `None`.
+      ```python
+      # Sai: def add_item(item, lst=[]):
+      # Đúng:
+      def add_item(item, lst=None):
+          if lst is None:
+              lst = []
+          lst.append(item)
+          return lst
+      ```
+
+• Lesson 3: Giá trị trả về & Phạm vi biến (Scope)
+  - Trả về nhiều giá trị: Python hỗ trợ trả về nhiều giá trị cách nhau bằng dấu phẩy (thực chất là trả về một Tuple).
+    * Ví dụ: `return min_val, max_val`
+  - Phạm vi của biến:
+    * Biến cục bộ (Local): Khai báo bên trong hàm, chỉ dùng được trong hàm đó.
+    * Biến toàn cục (Global): Khai báo ngoài hàm, dùng được ở mọi nơi.
+    * Sử dụng từ khóa `global`: Khi muốn sửa đổi giá trị của biến toàn cục từ bên trong một hàm.
+      ```python
+      x = 10
+      def thay_doi():
+          global x
+          x = 20  # Thay đổi trực tiếp biến x toàn cục
+      ```
+  - LEGB Rule: Thứ tự tìm kiếm tên biến của Python: Local (trong hàm hiện tại) -> Enclosing (các hàm bao bọc bên ngoài đối với hàm lồng nhau) -> Global (toàn cục của file) -> Built-in (các hàm tích hợp của Python).
+
+• Lesson 4: Khái niệm nâng cao
+  - Hàm Lambda (Hàm ẩn danh): Viết ngắn gọn trên một dòng lệnh.
+    * Cú pháp: `lambda tham_so_1, tham_so_2: bieu_thuc`
+    * Ví dụ: `nhan_doi = lambda x: x * 2; print(nhan_doi(5)) -> 10`
+  - Đệ quy (Recursion): Hàm tự gọi lại chính nó. Yêu cầu bắt buộc phải có:
+    1. Điều kiện dừng (Base Case) để kết thúc đệ quy.
+    2. Bước đệ quy (Recursive Step) hướng dần tới điều kiện dừng.
+    * Ví dụ tính Giai thừa:
+      ```python
+      def giai_thua(n):
+          if n == 1: 
+              return 1  # Base Case
+          return n * giai_thua(n - 1)  # Recursive Step
+      ```
+
+• Lesson 5: Hàm tích hợp sẵn (Inbuilt Libraries)
+  - Thư viện `math`: Các hàm toán học: `math.sqrt(x)` (căn bậc 2), `math.ceil(x)` (làm tròn lên), `math.floor(x)` (làm tròn xuống), `math.pi` (số Pi).
+  - Thư viện `time`: `time.sleep(sec)` (tạm dừng chương trình trong số giây chỉ định).
+  - Thư viện `random`: `random.randint(a, b)` (sinh số nguyên ngẫu nhiên từ a đến b), `random.choice(my_list)` (lấy ngẫu nhiên 1 phần tử trong danh sách).
+  - Thư viện `sys`: `sys.argv` (danh sách đối số dòng lệnh), `sys.exit()` (thoát chương trình ngay lập tức), `sys.path` (đường dẫn tìm module).
+
+---
+
+📚 MODULE 7: LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG (OOP)
+===========================================
+
+• Lesson 1: Lớp & Đối tượng cơ bản
+  - Class (Lớp): Bản thiết kế, định nghĩa các thuộc tính và hành vi chung.
+  - Object (Đối tượng): Thực thể cụ thể được sinh ra từ lớp.
+  - Hàm constructor `__init__`: Khởi tạo giá trị thuộc tính ban đầu cho đối tượng ngay khi được tạo ra.
+  - Từ khóa `self`: Đại diện cho chính đối tượng hiện tại đang thực thi mã nguồn.
+  - Phân biệt thuộc tính:
+    * Instance Attribute (Thuộc tính đối tượng): Khai báo bên trong `__init__` dạng `self.name`, mỗi đối tượng có một bản lưu dữ liệu riêng biệt.
+    * Class Attribute (Thuộc tính lớp): Khai báo trực tiếp trong class (ngoài hàm), dùng chung cho toàn bộ các đối tượng của lớp đó.
+  - Ví dụ:
+    ```python
+    class Cho:
+        loai = "Động vật"  # Class Attribute
+        def __init__(self, ten):
+            self.ten = ten  # Instance Attribute
+    ```
+
+• Lesson 2: Các khái niệm nâng cao
+  - Dunder Methods (Special Methods): Bắt đầu và kết thúc bằng hai dấu gạch dưới.
+    * `__str__(self)`: Trả về chuỗi mô tả thân thiện cho người dùng cuối (ví dụ khi gọi `print(obj)`).
+    * `__repr__(self)`: Trả về mô tả chi tiết phục vụ cho việc debug của lập trình viên.
+  - 4 Trụ cột chính của OOP:
+    1. Đóng gói (Encapsulation): Che giấu thông tin chi tiết bằng cách thêm tiền tố hai dấu gạch dưới `__` vào trước thuộc tính để biến thành Private (chỉ truy cập được bên trong lớp).
+    2. Kế thừa (Inheritance): Lớp con kế thừa lớp cha (`class Con(Cha):`), sử dụng hàm `super().__init__()` để gọi hàm dựng lớp cha. Cho phép nạp đè phương thức (Method Overriding).
+    3. Đa hình (Polymorphism): Các đối tượng thuộc các lớp khác nhau có thể triển khai phương thức có tên giống hệt nhau nhưng kết quả hành vi khác nhau.
+    4. Trừu tượng (Abstraction): Định nghĩa khung giao diện cho các lớp con mà không cần viết chi tiết xử lý. Thực hiện qua lớp cơ sở trừu tượng:
+       ```python
+       from abc import ABC, abstractmethod
+       class Hinh(ABC):
+           @abstractmethod
+           def tinh_dien_tich(self):
+               pass
+       ```
+  - Decorators đặc biệt:
+    * `@classmethod`: Nhận lớp làm tham số đầu tiên (`cls`), dùng khởi tạo đối tượng tùy biến.
+    * `@staticmethod`: Hàm tĩnh bình thường nằm trong Class, không nhận `self` hay `cls`.
+    * `@property`: Biến một hàm thành thuộc tính chỉ đọc, kết hợp setter để kiểm tra dữ liệu đầu vào khi ghi thuộc tính.
+  - Nguyên lý thiết kế:
+    * SOLID: 5 nguyên lý thiết kế hướng đối tượng giúp mã dễ bảo trì, linh hoạt.
+    * DRY (Don't Repeat Yourself): Tránh viết trùng lặp mã.
+    * KISS (Keep It Simple, Stupid): Ưu tiên giải pháp đơn giản nhất.
+    * YAGNI (You Aren't Gonna Need It): Chỉ viết tính năng khi thực sự cần.
+
+---
+
+📚 MODULE 8: GIỚI THIỆU VỀ NUMPY 
+================================
+
+• Lesson 1: NumPy là gì?
+  - NumPy (Numerical Python) cung cấp đối tượng mảng đa chiều `ndarray`.
+  - Nhanh và tốn ít bộ nhớ hơn Python List rất nhiều do: Lưu trữ mảng liên tục trên khối bộ nhớ, định kiểu dữ liệu đồng nhất (tất cả phần tử phải cùng kiểu) và thực thi tính toán bằng mã C biên dịch bên dưới.
+
+• Lesson 2: Khởi tạo mảng NumPy
+  - Thuộc tính mảng: `.shape` (kích thước các chiều dưới dạng tuple), `.ndim` (số chiều mảng), `.dtype` (kiểu dữ liệu của phần tử).
+  - Các hàm tạo mảng thông dụng:
+    * Tạo từ List: `np.array([1, 2, 3])`
+    * Mảng toàn số 0: `np.zeros((dòng, cột))`
+    * Mảng toàn số 1: `np.ones((dòng, cột))`
+    * Chuỗi số nguyên cách đều: `np.arange(start, stop, step)` (tương tự range của Python)
+    * Chuỗi số thực cách đều: `np.linspace(start, stop, số_lượng)`
+
+• Lesson 3: Chỉ mục, Cắt mảng & Biến đổi
+  - Slicing mảng 2D: Cú pháp `arr[dòng_start:dòng_stop, cột_start:cột_stop]`
+  - Lọc dữ liệu logic (Boolean Indexing): Lọc dữ liệu trực tiếp theo điều kiện.
+    * Ví dụ: `arr = np.array([1, 6, 8]); print(arr[arr > 5]) -> [6, 8]`
+  - Biến đổi mảng:
+    * `.reshape(m, n)`: Đổi kích thước sang m dòng, n cột (tổng số phần tử phải bằng mảng cũ).
+    * `.flatten()`: Biến mảng đa chiều thành mảng 1 chiều duy nhất.
+    * `.transpose()` hoặc `.T`: Chuyển vị ma trận (dòng thành cột, cột thành dòng).
+  - Copy vs View:
+    * View (Góc nhìn): Không tạo vùng nhớ mới, sửa mảng View sẽ thay đổi trực tiếp mảng gốc.
+    * Copy (Sao chép): Tạo vùng nhớ mới tách biệt hoàn toàn (`new_arr = arr.copy()`), sửa mảng mới không ảnh hưởng mảng gốc.
+
+• Lesson 4: Các phép toán trên mảng
+  - Phép toán Element-wise: Cộng, trừ, nhân, chia đồng loạt trên các phần tử tương ứng của mảng (ví dụ: `arr * 2`).
+  - Ufuncs (Hàm tối ưu hóa): Các hàm chạy cực nhanh: `np.sin()`, `np.sqrt()`, `np.exp()`.
+  - Gom tụ dữ liệu (Aggregation): `.sum()` (tổng), `.mean()` (trung bình), `.max()` (lớn nhất).
+    * `axis=0`: Thực hiện phép toán gom tụ dọc theo các cột.
+    * `axis=1`: Thực hiện phép toán gom tụ ngang theo các dòng.
+  - Broadcasting (Lan truyền): Cơ chế tự động căn chỉnh và nhân bản kích thước mảng nhỏ hơn để thực hiện phép toán với mảng lớn hơn khi lệch kích thước.
+  - Nối mảng:
+    * `np.vstack((arr1, arr2))`: Xếp chồng mảng theo chiều dọc.
+    * `np.hstack((arr1, arr2))`: Xếp chồng mảng theo chiều ngang.
+  - Module ngẫu nhiên (`numpy.random`): `np.random.randint(low, high, size)` (sinh số nguyên ngẫu nhiên).
+
+---
+
+📚 MODULE 9: XỬ LÝ DỮ LIỆU VỚI PANDAS
+======================================
+
+• Lesson 1: Cấu trúc dữ liệu chính
+  - Series: Cấu trúc dữ liệu mảng 1 chiều có gắn nhãn chỉ mục (Index).
+  - DataFrame: Cấu trúc dữ liệu dạng bảng 2 chiều gồm các cột và các dòng (tương tự bảng Excel).
+    * Khởi tạo DataFrame từ Dictionary:
+      ```python
+      data = {"Tên": ["An", "Vy"], "Tuổi": [20, 22]}
+      df = pd.DataFrame(data)
+      ```
+
+• Lesson 2: Tải và xem thông tin dữ liệu
+  - Đọc file: `pd.read_csv("file.csv")` hoặc `pd.read_excel("file.xlsx")`
+  - Hàm kiểm tra dữ liệu:
+    * `df.head(n)`: Xem nhanh n dòng đầu tiên của bảng.
+    * `df.info()`: Xem thông tin tổng quan về các cột, kiểu dữ liệu, dung lượng bộ nhớ và số lượng ô trống.
+    * `df.describe()`: Thống kê toán học các cột số (tính trung bình, độ lệch chuẩn, max, min...).
+
+• Lesson 3: Làm sạch dữ liệu (Data Cleaning)
+  - Xử lý giá trị trống (`NaN`):
+    * `df.isnull()`: Kiểm tra các ô trống trong bảng.
+    * `df.dropna()`: Xóa tất cả các dòng có chứa ít nhất một ô trống.
+    * `df.fillna(value)`: Điền giá trị chỉ định vào các ô bị trống (ví dụ điền số 0 hoặc số trung bình).
+  - Xử lý trùng lặp:
+    * `df.duplicated()`: Tìm các dòng bị trùng lặp.
+    * `df.drop_duplicates()`: Xóa bỏ các dòng trùng lặp và giữ lại dòng đầu tiên.
+
+• Lesson 4: Chọn lọc và Lọc dữ liệu
+  - Chọn cột: `df["Tên"]` (trả về Series) hoặc `df[["Tên", "Tuổi"]]` (trả về DataFrame).
+  - Truy xuất theo Nhãn/Tên chỉ mục (`.loc`): `df.loc[dòng_tên, cột_tên]`
+  - Truy xuất theo Vị trí chỉ số số từ 0 (`.iloc`): `df.iloc[dòng_số, cột_số]`
+  - Lọc dữ liệu (Boolean Indexing): Lọc dòng theo điều kiện cụ thể.
+    * Ví dụ lọc dòng có tuổi lớn hơn 20: `df[df["Tuổi"] > 20]`
+    * Kết hợp nhiều điều kiện dùng toán tử logic đặc biệt: `&` (AND), `|` (OR), `~` (NOT). Biểu thức điều kiện phải đặt trong dấu ngoặc tròn `()`.
+      + Ví dụ: `df[(df["Tuổi"] > 20) & (df["Nganh"] == "IT")]`
+
+• Lesson 5: Gom nhóm & Gộp DataFrame
+  - Gom nhóm dữ liệu (`groupby`): Chia dữ liệu theo cột chỉ định và áp dụng thống kê gom cụm.
+    * Ví dụ tính tuổi trung bình theo từng ngành: `df.groupby("Nganh")["Tuổi"].mean()`
+  - Chạy nhiều thống kê cùng lúc bằng `.agg()`: `df.groupby("Nganh")["Tuổi"].agg(["min", "max", "mean"])`
+  - Gộp các DataFrame:
+    * Ghép bảng bằng `pd.merge(df1, df2, on="khóa_chung", how="inner/left/right/outer")`
+    * Nối dài DataFrame bằng `pd.concat([df1, df2], axis=0)` (nối dòng) hoặc `axis=1` (nối cột).
+
+---
+
+📚 MODULE 10: ĐỌC GHI FILE, EXCEPTION & GIT
+===========================================
+
+• Lesson 1: Đọc và ghi file
+  - Mở file: Dùng hàm `open(file_path, mode, encoding="utf-8")`.
+    * Chế độ `mode`: `"r"` (Đọc), `"w"` (Ghi đè mới), `"a"` (Ghi nối tiếp vào cuối file).
+  - Các hàm đọc: `f.read()` (đọc hết toàn bộ file), `f.readline()` (đọc từng dòng đơn lẻ), `f.readlines()` (đọc toàn bộ file và trả về danh sách các dòng).
+  - Các hàm ghi: `f.write(chuỗi)` (ghi đè chuỗi), `f.writelines(list_chuỗi)` (ghi danh sách các chuỗi).
+  - Best Practice (Dùng khối lệnh `with`): Tự động đóng kết nối file khi chạy xong khối lệnh để tránh rò rỉ bộ nhớ, không cần gọi `f.close()` thủ công.
+    ```python
+    with open("vi_du.txt", "w", encoding="utf-8") as f:
+        f.write("Xin chào Python!")
+    ```
+
+• Lesson 2: Xử lý ngoại lệ (Error / Exception Handling)
+  - Cú pháp chuẩn cấu trúc `try-except-else-finally`:
+    ```python
+    try:
+        # Khối lệnh có khả năng phát sinh lỗi
+        so_chia = int(input("Nhập số chia: "))
+        ket_qua = 10 / so_chia
+    except ZeroDivisionError:
+        # Chạy khi xảy ra lỗi chia cho 0
+        print("Lỗi: Không thể chia cho số 0!")
+    except ValueError:
+        # Chạy khi ép kiểu dữ liệu nhập vào bị sai
+        print("Lỗi: Vui lòng nhập số nguyên hợp lệ!")
+    else:
+        # Chỉ chạy khi KHÔNG xảy ra bất kỳ lỗi nào trong khối try
+        print(f"Tính toán thành công! Kết quả: {ket_qua}")
+    finally:
+        # Luôn luôn chạy trong mọi trường hợp (lỗi hay không lỗi)
+        print("Hoàn thành quá trình xử lý!")
+    ```
+  - Tự định nghĩa Exception (Custom Exception): Tạo class kế thừa từ lớp cha `Exception`.
+    ```python
+    class TuoiAmError(Exception):
+        pass
+    
+    tuoi = -5
+    if tuoi < 0:
+        raise TuoiAmError("Tuổi không được là số âm!")
+    ```
+
+• Lesson 3: Tổng quan về quản lý phiên bản với Git
+  - Git: Hệ thống quản lý phiên bản phân tán giúp theo dõi sự thay đổi của mã nguồn dự án qua lịch sử các commit.
+  - Các lệnh Git cơ bản:
+    * `git init`: Khởi tạo một kho lưu trữ Git cục bộ mới (Local Repository).
+    * `git add .`: Đưa tất cả các file có thay đổi vào vùng chờ (Staging Area).
+    * `git commit -m "Thông điệp"`: Lưu vĩnh viễn trạng thái hiện tại của dự án kèm thông điệp mô tả thay đổi.
+    * `git branch ten_nhanh`: Tạo một nhánh phát triển mới độc lập.
+    * `git checkout ten_nhanh`: Chuyển sang làm việc trên nhánh chỉ định.
+    * `git merge ten_nhanh`: Gộp các thay đổi từ nhánh chỉ định vào nhánh hiện tại.
+    * `git push origin main`: Đẩy lịch sử commit từ máy cục bộ lên kho lưu trữ trực tuyến trên đám mây GitHub.
