@@ -8,3 +8,6 @@
 # with open("test1.txt", "w") as f:
 #     f.write("Ghi gì đấy 2")
 #     print('Ghi xong')
+
+
+# Một loạt thao tác kì cục với file
